@@ -1,0 +1,2182 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]{display:none!important}</style><script>(function(){try{var d=document.createElement('div');d.style.display='flex';d.style.flexDirection='column';d.style.rowGap='1px';d.appendChild(document.createElement('div'));d.appendChild(document.createElement('div'));document.documentElement.appendChild(d);var ok=d.scrollHeight===1;d.parentNode.removeChild(d);if(!ok)document.documentElement.className+=' nofg';}catch(e){}})();</script></head><body>
+<title>Amanda 的吉他練習室</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: one narrow column, sticky tab bar, the fretboard is the hero of the first tab */
+:root{
+  --bg:#EDF1EF; --surface:#FFFFFF; --ink:#18221E; --muted:#5B6A64; --line:#D2DAD6;
+  --accent:#0E6B63; --accent-ink:#FFFFFF; --accent-soft:#D6ECE8;
+  --root:#C8324B; --third:#1F72B0; --fifth:#C98612; --other:#73857D; --ok:#2E8B57; --bad:#C8324B;
+  --wood:#3B2A22; --wood-2:#2E2019; --fretwire:#B9B2A4; --string:#D8C9AC; --inlay:#E9E1CF; --nut:#EFE8D6;
+  --note-nat:#F6F2E8; --note-nat-ink:#1E1A16; --note-acc:#6F6258;
+  --f-display:"Noto Serif TC","Songti TC",serif;
+  --f-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111715; --surface:#19211F; --ink:#E4EBE8; --muted:#94A49D; --line:#2B3633;
+  --accent:#43B8AB; --accent-ink:#0B1513; --accent-soft:#1D3532;
+  --root:#F0647A; --third:#5AA9E6; --fifth:#E8AE45; --other:#8A9B94; --ok:#4CC37F; --bad:#F0647A;
+  --wood:#2D1F19; --wood-2:#231812; --fretwire:#8F897D; --string:#BFB295; --inlay:#CFC6B2; --nut:#D8D0BC;
+  --note-nat:#EFEADF; --note-nat-ink:#1E1A16; --note-acc:#5E534A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111715; --surface:#19211F; --ink:#E4EBE8; --muted:#94A49D; --line:#2B3633;
+  --accent:#43B8AB; --accent-ink:#0B1513; --accent-soft:#1D3532;
+  --root:#F0647A; --third:#5AA9E6; --fifth:#E8AE45; --other:#8A9B94; --ok:#4CC37F; --bad:#F0647A;
+  --wood:#2D1F19; --wood-2:#231812; --fretwire:#8F897D; --string:#BFB295; --inlay:#CFC6B2; --nut:#D8D0BC;
+  --note-nat:#EFEADF; --note-nat-ink:#1E1A16; --note-acc:#5E534A; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.65;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:980px;margin:0 auto;padding-block:20px 60px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.3}
+h1{font-size:clamp(26px,6vw,36px);font-weight:900}
+h2{font-size:21px}
+h3{font-size:17px}
+p{margin:0}
+.lede{color:var(--muted);margin-top:6px;max-width:60ch}
+.eyebrow{font-size:12px;letter-spacing:.12em;color:var(--accent);font-weight:700}
+
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;gap:4px;
+  padding-block:10px;margin-top:14px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tab{flex:1 0 auto;border:0;background:transparent;color:var(--muted);font:500 15px var(--f-body);padding:8px 14px;border-radius:999px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+.tab:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+section.panel{display:grid;gap:22px;padding-top:20px}
+
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1px solid var(--line);background:var(--surface);color:var(--ink);font:500 14px var(--f-body);padding:6px 12px;border-radius:8px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.ctrls{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.ctrls label{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--muted)}
+select{font:500 14px var(--f-body);padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.btn{border:0;background:var(--accent);color:var(--accent-ink);font:700 14px var(--f-body);padding:8px 14px;border-radius:8px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.btn:disabled{opacity:.4;cursor:default}
+
+#fb{width:100%;overflow-x:auto}
+#fb svg{display:block;margin:0 auto;touch-action:manipulation}
+.hit{fill:transparent;cursor:pointer}
+.board{fill:var(--wood)} .board2{fill:var(--wood-2)}
+.fw{stroke:var(--fretwire);stroke-width:2.5}
+.nutl{stroke:var(--nut);stroke-width:7}
+.str{stroke:var(--string)}
+.inl{fill:var(--inlay);opacity:.85}
+.fnum{fill:var(--muted);font:500 11px var(--f-mono)}
+.mk circle{stroke:rgba(0,0,0,.25);stroke-width:1}
+.mk text{font:700 11px var(--f-mono);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.mk{pointer-events:none}
+.n-nat circle{fill:var(--note-nat)} .n-nat text{fill:var(--note-nat-ink)}
+.n-acc circle{fill:var(--note-acc)} .n-acc text{fill:var(--note-nat)}
+.d-root circle{fill:var(--root)} .d-3 circle{fill:var(--third)} .d-5 circle{fill:var(--fifth)} .d-o circle{fill:var(--other)}
+.d-root text,.d-3 text,.d-5 text,.d-o text,.q-ok text,.q-bad text{fill:#fff}
+.q-ok circle{fill:var(--ok)} .q-bad circle{fill:var(--bad)}
+.uke-line{stroke:var(--accent);stroke-width:4;stroke-dasharray:6 4}
+.uke-dim{fill:var(--bg);opacity:.55}
+.uke-lbl{fill:var(--accent);font:700 12px var(--f-body)}
+
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+.note{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px}
+.note b{color:var(--accent)}
+.quizbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.target{font:700 34px var(--f-mono);color:var(--accent);min-width:2ch}
+.score{font:500 14px var(--f-mono);color:var(--muted);font-variant-numeric:tabular-nums}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.chord{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 10px 12px;display:grid;gap:4px;justify-items:center;cursor:pointer;color:var(--ink);font:inherit;text-align:center}
+.chord:hover{border-color:var(--accent)}
+.chord .nm{font:700 20px var(--f-mono)}
+.chord .tip{font-size:12px;color:var(--muted);line-height:1.5}
+.cd-str{stroke:var(--muted);stroke-width:1.2} .cd-fr{stroke:var(--muted);stroke-width:1.2} .cd-nut{stroke:var(--ink);stroke-width:5}
+.cd-dot{fill:var(--ink)} .cd-root{fill:var(--root)} .cd-x{fill:var(--muted);font:700 11px var(--f-mono);text-anchor:middle}
+.cd-o{fill:none;stroke:var(--muted);stroke-width:1.4} .cd-base{fill:var(--muted);font:500 10px var(--f-mono)}
+.cd-barre{fill:var(--ink)}
+.cd-fn{fill:var(--bg);font:700 10px var(--f-mono);text-anchor:middle;dominant-baseline:central}
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.term{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:4px;min-width:0}
+.term dt{font-weight:700;font-size:16px}
+.term dt small{font:500 12px var(--f-mono);color:var(--accent);margin-left:6px}
+.term dd{margin:0;font-size:14px;color:var(--muted)}
+.fingers{display:flex;flex-wrap:wrap;gap:8px}
+.finger{display:grid;justify-items:center;gap:2px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-width:70px}
+.finger b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 15px var(--f-mono)}
+.finger span{font-size:13px}
+.howto{display:flex;flex-wrap:wrap;gap:16px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.howto ul{margin:0;padding-left:1.1em;font-size:14px;display:grid;gap:4px;flex:1 1 240px;min-width:0}
+.badge{font:700 11px var(--f-body);color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 8px;margin-left:8px;vertical-align:middle}
+
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;font-size:14px;min-width:420px;width:100%}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:center;font-variant-numeric:tabular-nums}
+th{font-weight:500;color:var(--muted);font-size:12px}
+td.k{font-weight:700;color:var(--accent)}
+td{font-family:var(--f-mono)}
+.prog{display:grid;gap:8px}
+.prog-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.prog-row .lbl{font-size:13px;color:var(--muted);min-width:6em}
+.pill{font:700 15px var(--f-mono);padding:2px 10px;border-radius:6px;background:var(--accent-soft);color:var(--ink)}
+
+.ear{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fb-msg{font-weight:700;min-height:1.6em}
+.fb-msg.ok{color:var(--ok)} .fb-msg.bad{color:var(--bad)}
+
+.progress{display:grid;gap:6px}
+.bar{height:8px;background:var(--line);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.week{display:grid;gap:10px}
+.week h3{display:flex;align-items:baseline;gap:10px}
+.week h3 small{font:500 13px var(--f-body);color:var(--muted)}
+.day{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.day.done{opacity:.6}
+.day input{width:22px;height:22px;margin-top:2px;accent-color:var(--accent);grid-row:span 3}
+.day .dt{font-weight:700}
+.day .dn{font:700 12px var(--f-mono);color:var(--accent);margin-right:6px}
+.day ul{margin:0;padding-left:1.1em;font-size:14px;color:var(--muted)}
+.day .go{justify-self:start}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+
+.tabs .tab{flex:0 0 auto;padding:8px 12px}
+.explain{background:var(--accent-soft);border-radius:12px;padding:12px 14px;font-size:14px}
+.explain b{color:var(--ink)}
+.fb-strlbl{fill:var(--muted);font:700 11px var(--f-body)}
+.head-wood{fill:var(--wood)} .head-post{fill:var(--fretwire)}
+.peg{cursor:pointer}
+.peg circle{fill:var(--surface);stroke:var(--accent);stroke-width:2}
+.peg .pl{fill:var(--ink);font:700 18px var(--f-mono);text-anchor:middle;dominant-baseline:central}
+.peg .ps{fill:var(--muted);font:500 11px var(--f-body);text-anchor:middle}
+.peg:hover circle,.peg.on circle{fill:var(--accent)} .peg:hover .pl,.peg.on .pl{fill:var(--accent-ink)}
+.tstr{stroke:var(--string)}
+.nutlbl{fill:var(--ink);font:700 12px var(--f-mono);text-anchor:middle}
+.nutnum{fill:var(--muted);font:500 10px var(--f-body);text-anchor:middle}
+.tunebtns{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.tunebtn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:10px;cursor:pointer;font:inherit;display:grid;gap:2px;text-align:left}
+.tunebtn b{font:700 22px var(--f-mono);color:var(--accent)}
+.tunebtn span{font-size:13px;color:var(--muted)}
+.tunebtn.on{border-color:var(--accent);background:var(--accent-soft)}
+.steps{margin:0;padding-left:1.3em;display:grid;gap:6px}
+.dial{display:flex;gap:10px;flex-wrap:wrap}
+.dial div{flex:1 1 150px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;min-width:0}
+.dial b{display:block;font-size:15px}
+.song{background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.song summary{list-style:none;cursor:pointer;padding:12px 14px;display:grid;gap:6px}
+.song summary::-webkit-details-marker{display:none}
+.song .st{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.song .st h3{font-size:18px}
+.song .who{color:var(--muted);font-size:13px}
+.song .lvl{margin-left:auto;font-size:12px;color:var(--fifth);letter-spacing:.1em}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:0;background:var(--accent-soft);color:var(--ink);font:700 13px var(--f-mono);padding:3px 9px;border-radius:6px;cursor:pointer}
+.chip.plain{background:transparent;color:var(--muted);font-weight:500;cursor:default;padding:3px 2px}
+.song .body{padding:0 14px 14px;display:grid;gap:12px}
+.song .meta{font-size:14px;color:var(--muted)}
+.swaps{font-size:14px;display:grid;gap:4px}
+.swaps div{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.swaps s{color:var(--muted)}
+.sec{display:grid;gap:4px}
+.sec .sn{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.05em}
+.sec .ln{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.strumgrid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin:10px 0}
+.strumgrid div{display:grid;place-items:center;gap:2px;border:1px solid var(--line);border-radius:8px;padding:8px 0;background:var(--bg);font:700 18px var(--f-mono);min-width:0}
+.strumgrid div small{font:500 11px var(--f-body);color:var(--muted)}
+.strumgrid div.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.strumgrid div.on small{color:var(--accent-ink)}
+.instbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:12px}
+.instbar .lbl{font-size:13px;color:var(--muted)}
+body:not(.inst-u) .ukeonly{display:none!important}
+body.inst-u .guitaronly{display:none!important}
+.ukenote{background:var(--accent-soft);border-radius:12px;padding:10px 14px;font-size:14px}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(0,0,0,.18);
+  padding-top:12px;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.sheet-in{max-width:640px;margin:0 auto;display:flex;gap:14px;align-items:flex-start}
+.sheet-in svg{flex:0 0 auto}
+.sheet-txt{flex:1 1 auto;min-width:0;display:grid;gap:6px}
+.sheet-txt .nm{font:700 26px var(--f-mono)}
+.sheet-txt ul{margin:0;padding-left:1.1em;font-size:14px;display:grid;gap:2px}
+.sheet-txt .tip{font-size:13px;color:var(--muted)}
+.sheet-row{display:flex;gap:8px;flex-wrap:wrap}
+.chip.sel{background:var(--accent);color:var(--accent-ink)}
+.songdiag{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.songdiag button{flex:0 0 auto;display:grid;justify-items:center;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:4px 2px 2px;cursor:pointer;font:700 13px var(--f-mono)}
+body.sheet-open .wrap{padding-bottom:240px}
+[hidden]{display:none!important}
+.fbwrap{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.fbwrap #fb{flex:0 1 460px;min-width:0;overflow-x:auto}
+.fbside{flex:1 1 240px;min-width:0;display:grid;gap:10px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 64px)}
+.tapinfo{background:var(--surface);border:2px solid var(--accent);border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.7}
+.fb-dir{fill:var(--accent);font:700 12px var(--f-body)}
+.fnum.big{font-size:13px;fill:var(--ink);font-weight:700}
+.fb-hl{fill:var(--fifth);opacity:.45}
+.fb-hlstr{stroke:var(--fifth);stroke-width:12;stroke-linecap:round;opacity:.6}
+.fb-x{fill:var(--muted);font:700 16px var(--f-mono)}
+.fb-open{fill:var(--surface);stroke:var(--ink);stroke-width:2.5}
+.cmk circle{fill:var(--ink)} .cmk text{fill:var(--bg)}
+.anchor{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 70px)}
+.pairbox{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pairbox .arrow{font-size:22px;color:var(--muted)}
+.pairbox figure{margin:0;display:grid;justify-items:center;gap:2px;font:700 16px var(--f-mono);cursor:pointer}
+.moves{flex:1 1 220px;min-width:0;margin:0;padding-left:1.1em;font-size:14px;display:grid;gap:4px}
+.moves .stay{color:var(--ok);font-weight:700}
+.drill-on{color:var(--root)!important}
+.lyr{display:grid;gap:6px}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.pics figure{margin:0;display:grid;gap:4px;min-width:0}
+.pics img{width:100%;height:140px;object-fit:cover;object-position:top;border-radius:8px;border:1px solid var(--line);cursor:zoom-in}
+.pics figure.big{grid-column:1/-1}
+.pics figure.big img{height:auto;object-fit:contain;cursor:zoom-out}
+.picdel{justify-self:start;border:0;background:transparent;color:var(--muted);font-size:12px;cursor:pointer;padding:2px 0}
+.picbtn{justify-self:start;cursor:pointer}
+.lyr textarea{width:100%;font:15px/1.8 var(--f-mono),var(--f-body);padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical;white-space:pre;overflow-x:auto}
+.lyrsaved{font-size:12px;color:var(--ok);min-height:1em}
+.groupttl{font-size:13px;font-weight:700;color:var(--muted);margin-top:4px}
+details.adv summary{cursor:pointer;color:var(--muted);font-size:14px}
+.sstrum{display:grid;gap:8px;background:var(--bg);border-radius:12px;padding:12px}.sstep{display:grid;gap:4px}.sstep .sn{font-size:13px;font-weight:700;color:var(--accent)}.sstep .strumgrid{margin:2px 0}.sstrumbtn{justify-self:start}.strumgrid div b.sw{font:700 13px var(--f-body)}.pickgrid div{font-size:20px}.pickbtn{justify-self:start}.pklegend{font-size:13px;color:var(--muted);background:var(--surface);border-radius:8px;padding:8px 10px}.pklegend b{color:var(--accent)}</style><style>/* Safari 12 fallbacks */body::before{top:0;left:0;right:0}h1{font-size:30px}@supports (font-size:clamp(1px,1vw,2px)){h1{font-size:clamp(26px,6vw,36px)}}.nofg .tabs>*{margin:0 4px 4px 0}.nofg .seg>*{margin:0 6px 6px 0}.nofg .ctrls>*{margin:0 14px 10px 0}.nofg .ctrls label>*{margin:0 6px 6px 0}.nofg .legend>*{margin:0 14px 6px 0}.nofg .legend span>*{margin:0 6px 6px 0}.nofg .quizbar>*{margin:0 16px 10px 0}.nofg .fingers>*{margin:0 8px 8px 0}.nofg .howto>*{margin:0 16px 16px 0}.nofg .prog-row>*{margin:0 8px 8px 0}.nofg .row>*{margin:0 8px 8px 0}.nofg .week h3>*{margin:0 10px 10px 0}.nofg .dial>*{margin:0 10px 10px 0}.nofg .song .st>*{margin:0 10px 4px 0}.nofg .chips>*{margin:0 6px 6px 0}.nofg .swaps div>*{margin:0 8px 8px 0}.nofg .sec .ln>*{margin:0 6px 6px 0}.nofg .instbar>*{margin:0 12px 8px 0}.nofg .sheet-in>*{margin:0 14px 14px 0}.nofg .sheet-row>*{margin:0 8px 8px 0}.nofg .songdiag>*{margin:0 6px 6px 0}.nofg .fbwrap>*{margin:0 14px 14px 0}.nofg .pairbox>*{margin:0 10px 10px 0}.nofg .tabs{margin:14px 0 0}</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">30 天．零基礎．慢慢來</div>
+    <h1>Amanda 的吉他練習室</h1>
+    <p class="lede">從零開始，每天 15 分鐘。先調音、學名詞和 2 個和弦，一個月後能自彈自唱一首妳歌本裡的歌。</p>
+    <div class="instbar"><span class="lbl">樂器</span>
+      <div class="seg" id="instSeg">
+        <button type="button" data-inst="g" aria-pressed="true">吉他</button>
+        <button type="button" data-inst="u" aria-pressed="false">烏克麗麗</button>
+      </div>
+    </div>
+    <p class="ukenote ukeonly" style="margin-top:10px">烏克麗麗模式：調音、和弦、歌本、指板都換成烏克麗麗。右手指法、刷法和 30 天計畫還是以吉他為主，刷法烏克麗麗一樣適用。</p>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab" role="tab" data-tab="start" aria-selected="true">入門</button>
+    <button class="tab" role="tab" data-tab="tune" aria-selected="false">調音</button>
+    <button class="tab" role="tab" data-tab="chord" aria-selected="false">和弦</button>
+    <button class="tab" role="tab" data-tab="tech" aria-selected="false">技巧</button>
+    <button class="tab" role="tab" data-tab="songs" aria-selected="false">我的歌本</button>
+    <button class="tab" role="tab" data-tab="fret" aria-selected="false">指板</button>
+    <button class="tab" role="tab" data-tab="ear" aria-selected="false">耳朵</button>
+    <button class="tab" role="tab" data-tab="plan" aria-selected="false">30 天</button>
+  </nav>
+
+  <!-- 入門 -->
+  <section class="panel" id="p-start">
+    <div>
+      <h2>左手：手指的編號</h2>
+      <p class="lede">和弦圖圓點裡的數字，就是左手用哪一根手指。大拇指放在琴頸後面，不按弦。</p>
+    </div>
+    <div class="fingers">
+      <div class="finger"><b>1</b><span>食指</span></div>
+      <div class="finger"><b>2</b><span>中指</span></div>
+      <div class="finger"><b>3</b><span>無名指</span></div>
+      <div class="finger"><b>4</b><span>小指</span></div>
+    </div>
+
+    <div>
+      <h2>和弦圖怎麼看</h2>
+      <p class="lede">想像把吉他立起來，琴頭朝上，面對著妳。</p>
+    </div>
+    <div class="howto">
+      <div id="howtoDiagram"></div>
+      <ul id="howtoList">
+        <li><b>直線</b>是 6 條弦：最左邊最粗的是<b>第 6 弦</b>，最右邊最細的是<b>第 1 弦</b>。</li>
+        <li><b>橫線</b>是金屬條，兩條橫線中間叫一<b>格</b>。最上面的粗線是琴頭那端。</li>
+        <li><b>圓點</b>是要按的位置，裡面的<b>數字</b>是用哪根手指。</li>
+        <li><b>紅色圓點</b>是根音（看下面的名詞小字典）。</li>
+        <li><b>○</b>：這條弦不用按，但要彈到。<b>×</b>：這條弦不要彈。</li>
+      </ul>
+    </div>
+    <p class="lede" style="margin-top:-8px" id="howtoCap">上圖是 Em：中指按第 5 弦第 2 格，無名指按第 4 弦第 2 格，6 條弦全部刷下去。</p>
+    <div><button class="btn" id="howtoPlay" type="button">聽聽看</button></div>
+
+    <div>
+      <h2>右手：譜上的 T、1、2、3</h2>
+      <p class="lede">歌譜上的「參考指法 T1 21 31 21」是<b>右手</b>，和左手的編號不一樣。左手按好和弦，右手一條一條撥。</p>
+    </div>
+    <div class="dial">
+      <div><b>T 大拇指</b>撥根音那條弦（第 6、5 或 4 弦）</div>
+      <div><b>1 食指</b>撥第 3 弦</div>
+      <div><b>2 中指</b>撥第 2 弦</div>
+      <div><b>3 無名指</b>撥第 1 弦</div>
+    </div>
+    <div class="row"><button class="btn" id="pickPlay" type="button">聽聽看：C 和弦、T 1 2 1 3 1 2 1</button></div>
+
+    <div>
+      <h2>右手：刷法的符號</h2>
+      <p class="lede">這個練習室的箭頭跟影片一樣：<b>↓ 往下、↑ 往上</b>。要注意：台灣的紙本吉他譜常常反過來，用 ↑ 代表往下刷。</p>
+    </div>
+    <div class="dial">
+      <div><b>↓ 下</b>往下刷：從粗弦刷到細弦</div>
+      <div><b>↑ 上</b>往上刷：從細弦刷回粗弦</div>
+      <div><b>X 切音</b>右手手掌拍在弦上，發出「恰」</div>
+      <div><b>· 空</b>手照樣擺動，但不碰弦</div>
+    </div>
+
+    <div class="note"><b>怎麼刷弦、怎麼快速換和弦、封閉和弦怎麼按</b>，都在「技巧」頁，有可以跟著聽的練習。 <button class="btn ghost" type="button" data-go="tech" style="margin-top:8px">去技巧頁</button></div>
+
+    <div><h2>名詞小字典</h2><p class="lede">不用一次背完，遇到再回來查。</p></div>
+    <dl class="terms">
+      <div class="term"><dt>格<small>fret</small></dt><dd>兩條金屬條中間的空間。「第 2 格」就是從琴頭數過來第 2 個格子。手指按在格子裡、靠近金屬條的地方最好按。</dd></div>
+      <div class="term"><dt>第幾弦</dt><dd>最細的是第 1 弦，最粗的是第 6 弦。抱著吉他時，最粗的在最上面、離臉最近。</dd></div>
+      <div class="term"><dt>空弦</dt><dd>不按任何格子，直接彈。6 條空弦由粗到細是 E A D G B E。</dd></div>
+      <div class="term"><dt>音名</dt><dd>C D E F G A B 就是 Do Re Mi Fa Sol La Si，只是換成英文字母。</dd></div>
+      <div class="term"><dt>和弦<small>chord</small></dt><dd>好幾個音一起響。用名字稱呼，例如 C、G、Am。唱歌時，吉他刷和弦當伴奏。</dd></div>
+      <div class="term"><dt>和弦名字怎麼讀</dt><dd>只有大寫字母（C、G）聽起來<b>明亮</b>，叫大三和弦。後面有小寫 m（Am、Em）聽起來<b>憂傷</b>，叫小三和弦。</dd></div>
+      <div class="term"><dt>7、maj7、sus4</dt><dd>加味道的版本。G7、Dm7、Cmaj7 都是。Cmaj7、Dm7、Fmaj7 反而比原本好按，妳的歌本裡很常用。</dd></div>
+      <div class="term"><dt>斜線和弦<small>F/C</small></dt><dd>斜線前面是和弦，後面是要彈的最低音。初學直接彈斜線前面的和弦就好（F/C 先彈 F）。</dd></div>
+      <div class="term"><dt>根音</dt><dd>和弦名字的那個音。C 和弦的根音是 C（Do），Am 的根音是 A（La）。它通常是最低、最穩的音，聽起來像「家」。和弦圖上用紅點標出來。</dd></div>
+      <div class="term"><dt>刷弦和撥弦</dt><dd><b>刷</b>：一次掃過好幾條弦，伴奏用。<b>撥</b>：一次只彈一條弦，彈旋律或檢查音有沒有按好。</dd></div>
+      <div class="term"><dt>調<small>key</small></dt><dd>一首歌圍繞的「家」。C 調的歌，結尾通常會回到 C。</dd></div>
+      <div class="term"><dt>原調、男調、女調</dt><dd>原唱的高度，以及建議男生、女生唱的高度。譜上的和弦和妳要唱的調不同時，就夾 capo。</dd></div>
+      <div class="term"><dt>capo<small>移調夾</small></dt><dd>夾在琴頸上的夾子，像是把琴頭往前移。手上按法不變，整首歌變高，方便配合妳的音高。</dd></div>
+      <div class="term"><dt>唱名數字<small>1–7</small></dt><dd>Do Re Mi Fa Sol La Si 寫成 1 2 3 4 5 6 7。</dd></div>
+      <div class="term"><dt>封閉和弦</dt><dd>食指平放、一次壓住好幾條弦的和弦，例如 F、Bm。比較難，歌本裡都先給妳簡易版。</dd></div>
+    </dl>
+  </section>
+
+  <!-- 調音 -->
+  <section class="panel" id="p-tune" hidden>
+    <div>
+      <h2>每次彈之前，先調音</h2>
+      <p class="lede" id="tuneIntro">點琴頭上的旋鈕，會聽到那條弦應該有的聲音。旋鈕和弦的對應跟妳的吉他一樣：左邊三個由上到下是 D、A、E，右邊三個是 G、B、E。</p>
+    </div>
+    <div class="howto" style="justify-content:center">
+      <div id="headstock"></div>
+    </div>
+    <div class="tunebtns" id="tuneBtns"></div>
+
+    <div><h2>用調音 App 調音</h2></div>
+    <ol class="steps">
+      <li>手機下載免費的吉他調音 App（App Store 搜尋「guitar tuner」，例如 GuitarTuna），允許它用麥克風。</li>
+      <li>從最左邊那條弦開始，撥一下，看 App 顯示的字母。<span id="tuneTarget">目標是：6 弦 E、5 弦 A、4 弦 D、3 弦 G、2 弦 B、1 弦 E。</span></li>
+      <li>一邊撥、一邊慢慢轉那條弦的旋鈕，看指針往哪邊走。</li>
+      <li>指針停在正中間、變綠色，這條弦就調好了。換下一條。</li>
+      <li>6 條都調完，再從第 6 弦檢查一次，因為調別條時會互相影響。</li>
+    </ol>
+    <div class="dial">
+      <div><b>指針偏左／顯示 ♭</b>音太低，把弦轉緊，音會變高。</div>
+      <div><b>指針偏右／顯示 ♯</b>音太高，把弦轉鬆，音會變低。</div>
+      <div><b>不知道往哪轉？</b>轉一點點就撥一下。指針離中間更遠，就換另一個方向。</div>
+    </div>
+    <div class="note"><b>小心：</b>每次只轉一點點。轉太緊會斷弦，最細的第 1 弦最容易斷。新換的弦會一直鬆掉，前幾天要多調幾次，這是正常的。</div>
+  </section>
+
+  <!-- 和弦 -->
+  <section class="panel" id="p-chord" hidden>
+    <div>
+      <h2>基本和弦</h2>
+      <p class="lede">點卡片聽和弦。圓點裡的數字是左手手指，紅點是根音，○ 要彈，× 不彈。照計畫的順序，一次只學一個。</p>
+    </div>
+    <div class="grid" id="openChords"></div>
+
+    <div>
+      <h2>加味道的和弦</h2>
+      <p class="lede">妳歌本裡很常出現。好幾個比基本和弦還好按。</p>
+    </div>
+    <div class="grid" id="colorChords"></div>
+
+    <div class="guitaronly">
+      <h2>簡易版：給難的和弦用</h2>
+      <p class="lede">譜上寫 Fm、Bm、B♭ 時，先彈這些只按細弦的版本。</p>
+    </div>
+    <div class="grid guitaronly" id="easyChords"></div>
+
+    <div>
+      <h2 class="guitaronly">封閉和弦<span class="badge">第 4 週以後再看</span></h2>
+      <p class="lede guitaronly">食指平放壓住好幾條弦。形狀不變，往上搬幾格，和弦就升幾個半音。</p>
+      <h2 class="ukeonly">需要食指橫按的和弦<span class="badge">熟了再看</span></h2>
+      <p class="lede ukeonly">食指平放壓住 2～4 條弦。在烏克麗麗上比吉他好按很多，不用簡易版。</p>
+    </div>
+    <div class="grid" id="barreChords"></div>
+
+    <div>
+      <h2>調的和弦家族</h2>
+      <p class="lede">每個調有 6 個常用和弦。妳的歌本大多是 C 調和 G 調。</p>
+    </div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>調</th><th>1</th><th>2m</th><th>3m</th><th>4</th><th>5</th><th>6m</th></tr></thead>
+      <tbody id="keyTable"></tbody></table></div>
+
+    <div class="note guitaronly">
+      <h3>從烏克麗麗過來</h3>
+      <p style="margin-top:6px">吉他最細的 4 條弦夾 capo 在第 5 格，就是一把烏克麗麗。<b>妳會的烏克麗麗按法，直接按在吉他最細的 4 條弦上，名字會變</b>：</p>
+      <div class="tablewrap" style="margin-top:8px"><table>
+        <thead><tr><th>烏克麗麗按法</th><th>C</th><th>G</th><th>F</th><th>Am</th><th>Dm</th></tr></thead>
+        <tbody><tr><td class="k">在吉他上變成</td><td>G</td><td>D</td><td>C</td><td>Em</td><td>Am</td></tr></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- 技巧 -->
+  <section class="panel" id="p-tech" hidden>
+    <div class="seg" id="techNav">
+      <button type="button" data-jump="t-change" aria-pressed="false">快速換和弦</button>
+      <button type="button" data-jump="t-strum" aria-pressed="false">刷弦</button>
+      <button type="button" data-jump="t-barre" aria-pressed="false">封閉和弦</button>
+    </div>
+
+    <div id="t-change" class="anchor">
+      <h2>快速換和弦</h2>
+      <p class="lede">換和弦卡住，通常不是手指太慢，而是每根手指都離開琴弦、重新找位置。先看兩個和弦之間<b>哪根手指可以不動</b>、<b>哪根只要滑過去</b>，換起來就快很多。</p>
+    </div>
+    <div class="ctrls">
+      <label>從 <select id="chA"></select></label>
+      <label>換到 <select id="chB"></select></label>
+    </div>
+    <div class="chips" id="pairChips"></div>
+    <div class="howto" id="pairView"></div>
+    <div class="dial">
+      <div><b>1. 支點手指</b>兩個和弦按在同一個位置的手指，換的時候不要離開，其他手指繞著它動。</div>
+      <div><b>2. 沿著弦滑</b>同一根手指在同一條弦上換格子，輕輕放鬆滑過去，不要抬起來。</div>
+      <div><b>3. 整個形狀一起落下</b>先在空中把手指排好形狀，再一起放下去，不要一根一根放。</div>
+      <div><b>4. 提早放開</b>每個和弦最後半拍就開始移動。那半拍彈到空弦沒關係，聽的人幾乎聽不出來。</div>
+      <div><b>5. 慢就是快</b>先用很慢、不停的速度，比快但一直停頓更好。</div>
+    </div>
+    <div class="ear">
+      <h3>一分鐘換和弦挑戰</h3>
+      <p class="lede" style="margin:0">用上面選好的兩個和弦。按「開始」後 60 秒內來回換，每換好一次（每條弦都響）就按一下「+1」。每天做一次，看數字慢慢變多。</p>
+      <div class="row"><button class="btn" id="minStart" type="button">開始 60 秒</button><span class="target" id="minTime">60</span></div>
+      <button class="btn" id="minHit" type="button" disabled style="font-size:22px;padding:18px">換好了 +1</button>
+      <div class="score" id="minScore">這組最佳紀錄：—</div>
+    </div>
+
+    <div id="t-strum" class="anchor">
+      <h2>刷弦</h2>
+    </div>
+    <div>
+      <h3>刷弦的基本動作</h3>
+      <p class="lede"><b>刷弦是右手的工作</b>，左手只負責按住和弦。（如果妳是用左手刷，代表拿的是左手吉他，下面的左右對調就好。）</p>
+    </div>
+    <div class="dial">
+      <div><b>1. 左手</b>先按好和弦，按住不動。</div>
+      <div><b>2. 右手拿什麼</b>拿 pick（彈片），或用食指指甲。pick 只露出一小截。</div>
+      <div><b>3. 刷哪裡</b>在音孔上方刷，手腕放鬆，像甩掉手上的水。</div>
+      <div><b>4. 往下刷</b>從最粗的弦刷到最細的弦。和弦圖上有 × 的弦，從它的下一條開始刷。</div>
+      <div><b>5. 往上刷</b>從最細的弦往回刷，只要刷到細的 3、4 條就夠了。</div>
+      <div><b>6. 手不要停</b>像鐘擺一樣一直上下擺動，要「空一拍」時手照樣擺，只是不碰弦。</div>
+    </div>
+    <div class="note">
+      <h3>跟著聽：8 種刷法</h3>
+      <p class="lede" style="margin-top:4px">每格是半拍，數「1 和 2 和……」。亮起來的格子就是現在要刷的那一下。一種練熟再換下一種。</p>
+      <div class="seg" id="strumPick" style="margin-top:10px"></div>
+      <div class="strumgrid" id="strumGrid"></div>
+      <p class="lede" id="strumTip" style="margin:0 0 8px"></p>
+      <div class="row"><button class="btn" id="strumPlay" type="button">播放</button><label class="score">和弦 <select id="strumChord"><option>G</option><option>C</option><option>Em</option><option>Am</option><option>D</option></select></label><label class="score">速度 <select id="strumBpm"><option value="60">很慢</option><option value="75" selected>慢</option><option value="90">正常</option></select></label></div>
+    </div>
+
+    <div class="note">
+      <h3>兩種「恰」的聲音</h3>
+      <ul style="margin:6px 0 0;padding-left:1.1em;display:grid;gap:4px">
+        <li><b>切音（譜上的 X）</b>：右手往下刷的同時，手掌靠小指那一側拍在弦上，弦一碰到就停，發出「恰」。讓節奏有鼓的感覺。</li>
+        <li><b>悶音（播放器裡的「悶」）</b>：左手手指放鬆、不要離開弦，但也不壓下去，再照樣刷，會發出「嚓」。常用在換和弦的空檔。</li>
+      </ul>
+    </div>
+    <div class="note">
+      <h3>常見問題</h3>
+      <ul style="margin:6px 0 0;padding-left:1.1em;display:grid;gap:4px">
+        <li>聲音很硬、很吵：刷太用力，或 pick 露太長。手腕放鬆，只用 pick 的尖端碰弦。</li>
+        <li>節奏一直亂：嘴巴數「1 和 2 和 3 和 4 和」，手往下對「1 2 3 4」，往上對「和」。</li>
+        <li>停一下就接不上：「空」的地方手還是要擺，只是不碰弦。</li>
+        <li>手臂很累：動的是手腕，不是整隻手臂。</li>
+      </ul>
+      <p style="margin-top:8px;font-size:14px">用手指一條一條撥（指法 T1 21 31 21）在「入門」頁的右手說明。國外的譜會寫 p-i-m-a，意思一樣：p 大拇指、i 食指、m 中指、a 無名指。</p>
+    </div>
+
+    <div id="t-barre" class="anchor">
+      <h2>封閉和弦（橫按）</h2>
+    </div>
+    <p class="ukenote ukeonly">烏克麗麗的 Bm、B♭、Cm 也要橫按，原理一樣，但只要壓 2～4 條弦，比吉他輕鬆很多。下面的按壓練習烏克麗麗也可以做。</p>
+    <p class="lede guitaronly">F 和 Bm 是大部分人學吉他最卡的地方。不要一開始就硬壓 6 條弦，分 4 個階段慢慢來。卡片可以點來聽，「逐條聽」會一條一條播，妳跟著一條一條撥，就能找出哪條沒響。</p>
+    <div class="grid guitaronly" id="barreSteps"></div>
+    <div class="dial">
+      <div><b>食指的位置</b>貼近金屬條（靠琴身那一側），越近越省力。</div>
+      <div><b>用食指側邊</b>食指稍微往琴頭方向側一點，用骨頭那側壓，不要用軟軟的指腹。</div>
+      <div><b>大拇指</b>放在琴頸後面中間，大約對著中指，不要從上面勾出來。</div>
+      <div><b>用手臂的重量</b>手肘往身體靠，讓手臂自然往後拉，而不是用手指拚命捏。</div>
+      <div><b>哪條沒響</b>逐條撥，找到悶掉的那條，把食指上下微調一點點，常常是卡在指節的紋路上。</div>
+      <div><b>不要硬撐</b>手痛就停。每天練 5 分鐘、連續一兩週，比一次練一小時有效。</div>
+    </div>
+    <div class="ear">
+      <h3>按壓力道練習</h3>
+      <p class="lede" style="margin:0">按好橫按的位置，跟著畫面「壓」3 秒、「放鬆」3 秒，共 10 次。放鬆時手指不要離開弦。目的是找到「剛好會響」的最小力氣。</p>
+      <div class="row"><button class="btn" id="drillStart" type="button">開始 10 次</button><span class="target" id="drillWord" style="font-size:30px">準備</span><span class="score" id="drillCount"></span></div>
+    </div>
+  </section>
+
+  <!-- 歌本 -->
+  <section class="panel" id="p-songs" hidden>
+    <div>
+      <h2>我的歌本</h2>
+      <p class="lede">妳傳來的譜，整理成和弦順序，從最簡單排到最難。難的和弦都換成好按的版本，點和弦可以聽。每首最下面可以加入妳自己的譜截圖，或貼上歌詞。</p>
+    </div>
+    <p class="ukenote ukeonly">烏克麗麗模式：點和弦會用烏克麗麗的聲音，按法看「和弦」頁。「先這樣彈」裡的簡易版是給吉他的，烏克麗麗不用管：<b>F、Fm、Bm、B♭ 直接照和弦頁的按法彈</b>，寫 Fmaj7 的地方也可以直接彈 F。capo 建議一樣適用。</p>
+    <details class="note">
+      <summary style="cursor:pointer"><b>看懂歌譜上的符號</b>（點開）</summary>
+      <ul style="margin:8px 0 0;padding-left:1.1em;display:grid;gap:4px">
+        <li><b>｜</b>是小節線，兩條線之間通常數 4 拍。和弦寫在哪個字上面，唱到那個字就換。</li>
+        <li><b>×2</b>：這一段重複 2 次。</li>
+        <li><b>▲、★</b>是記號。「回▲」就是跳回 ▲ 那一段再來一次。</li>
+        <li><b>(1) (2)</b>：第一次走 (1)，第二次走 (2)。</li>
+        <li>下面歌本裡的 <b>/</b> 代表換一行。</li>
+      </ul>
+    </details>
+    <div id="songList" style="display:grid;gap:10px"></div>
+  </section>
+
+  <!-- 指板 -->
+  <section class="panel" id="p-fret" hidden>
+    <div>
+      <h2>指板：吉他的地圖</h2>
+      <p class="lede">指板就是琴頸上、左手按弦的那一面。這頁分成 6 步，一步一步看懂它。每一步都可以點圖上的位置，下面的框會告訴妳點的是哪裡、手要怎麼按。</p>
+    </div>
+    <div class="seg" id="modes">
+      <button data-mode="strings" aria-pressed="true">1 認識弦</button>
+      <button data-mode="frets" aria-pressed="false">2 認識格</button>
+      <button data-mode="find" aria-pressed="false">3 找位置</button>
+      <button data-mode="chordmap" aria-pressed="false">4 和弦在哪裡</button>
+      <button data-mode="notes" aria-pressed="false">5 音的名字</button>
+      <button data-mode="quiz" aria-pressed="false">6 找音遊戲</button>
+    </div>
+    <div class="explain" id="stepText"></div>
+    <div class="ctrls">
+      <label data-show="chordmap">和弦 <select id="fbChord"></select></label>
+      <button class="btn ghost" type="button" id="fbStrum" data-show="chordmap">聽這個和弦</button>
+      <label data-show="notes"><input type="checkbox" id="sharps"> 也顯示升降音</label>
+      <label data-show="quiz" class="guitaronly">範圍 <select id="quizStr"><option value="6">只有第 6 弦</option><option value="5">只有第 5 弦</option><option value="65">第 6＋5 弦</option><option value="all">全部 6 條弦</option></select></label>
+      <label data-show="scale chord">根音 <select id="root"></select></label>
+      <label data-show="scale">種類 <select id="scaleType"></select></label>
+      <label data-show="chord">種類 <select id="chordType"></select></label>
+    </div>
+    <div class="quizbar" data-show="find">
+      <span>請點：</span><span class="target" id="taskText" style="font-size:24px"></span>
+      <button class="btn ghost" id="taskNext" type="button">換一題</button>
+      <span class="score" id="taskScore">答對 0 題</span>
+    </div>
+    <div class="quizbar" data-show="quiz">
+      <span>找出所有的</span><span class="target" id="qTarget">E</span>
+      <span class="score" id="qScore">0 / 0</span>
+      <button class="btn ghost" id="qNext" type="button">換一題</button>
+      <span class="score" id="qStreak">連續完成 0 題</span>
+    </div>
+    <div class="fbwrap">
+      <div id="fb"></div>
+      <div class="fbside">
+        <div class="tapinfo" id="tapInfo" aria-live="polite">點圖上任何一個位置試試看。</div>
+        <div class="legend" id="legend"></div>
+        <div class="note" id="fbNote" hidden></div>
+      </div>
+    </div>
+    <details class="adv">
+      <summary>進階工具（以後再用）</summary>
+      <div class="seg" id="modes2" style="margin-top:8px">
+        <button data-mode="doremi" aria-pressed="false">Do Re Mi 位置</button>
+        <button data-mode="scale" aria-pressed="false">音階</button>
+        <button data-mode="chord" aria-pressed="false">和弦音分布</button>
+      </div>
+    </details>
+  </section>
+
+  <!-- 耳朵 -->
+  <section class="panel" id="p-ear" hidden>
+    <div class="ear">
+      <h2>明亮還是憂傷？</h2>
+      <p class="lede" style="margin:0">聽一個和弦，判斷是大三（明亮、開朗）還是小三（憂傷、溫柔）。這是扒歌最常用的判斷。</p>
+      <div class="row">
+        <button class="btn" id="e1Play">播放和弦</button>
+        <button class="btn ghost" id="e1Maj" disabled>明亮（大三）</button>
+        <button class="btn ghost" id="e1Min" disabled>憂傷（小三）</button>
+      </div>
+      <div class="fb-msg" id="e1Msg"></div>
+      <div class="score" id="e1Score">答對 0／0</div>
+    </div>
+    <div class="ear">
+      <h2>哼出根音</h2>
+      <p class="lede" style="margin:0">聽和弦後，試著哼出最低、最穩的那個音，再按「對答案」聽根音。</p>
+      <div class="row">
+        <button class="btn" id="e2Play">播放和弦</button>
+        <button class="btn ghost" id="e2Ans" disabled>對答案</button>
+      </div>
+      <div class="fb-msg" id="e2Msg"></div>
+    </div>
+  </section>
+
+  <!-- 計畫 -->
+  <section class="panel" id="p-plan" hidden>
+    <div class="progress">
+      <div class="row" style="justify-content:space-between"><h2>30 天計畫</h2><span class="score" id="planCount">0 / 30</span></div>
+      <div class="bar"><i id="planBar"></i></div>
+      <p class="lede">每天 15 分鐘。勾選會記在這台裝置的瀏覽器裡。按「去練習」會打開對應的頁面。</p>
+    </div>
+    <div id="plan" style="display:grid;gap:26px"></div>
+  </section>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-label="和弦按法">
+  <div class="sheet-in">
+    <div id="sheetSvg"></div>
+    <div class="sheet-txt">
+      <div class="nm" id="sheetName"></div>
+      <ul id="sheetSteps"></ul>
+      <div class="tip" id="sheetTip"></div>
+      <div class="sheet-row"><button class="btn" type="button" id="sheetPlay">再聽一次</button><button class="btn ghost" type="button" id="sheetClose">關閉</button></div>
+    </div>
+  </div>
+</div>
+<script>(function() {
+  const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+  const NN = ["C", "C\u266F", "D", "D\u266F", "E", "F", "F\u266F", "G", "G\u266F", "A", "A\u266F", "B"];
+  const NN_LONG = ["C", "C\u266F\uFF0FD\u266D", "D", "D\u266F\uFF0FE\u266D", "E", "F", "F\u266F\uFF0FG\u266D", "G", "G\u266F\uFF0FA\u266D", "A", "A\u266F\uFF0FB\u266D", "B"];
+  const SOLF = ["Do", "", "Re", "", "Mi", "Fa", "", "Sol", "", "La", "", "Si"];
+  const TUN_G = [64, 59, 55, 50, 45, 40];
+  const TUN_U = [69, 64, 60, 67];
+  let INST = "g";
+  try {
+    if (localStorage.getItem("amanda-inst") === "u") INST = "u";
+  } catch (e) {
+  }
+  let TUN = INST === "u" ? TUN_U : TUN_G;
+  const FRETS = 12;
+  const DEG = ["1", "\u266D2", "2", "\u266D3", "3", "4", "\u266D5", "5", "\u266D6", "6", "\u266D7", "7"];
+  const SCALES = { major: { n: "\u5927\u8ABF\u97F3\u968E", iv: [0, 2, 4, 5, 7, 9, 11] }, minpent: { n: "\u5C0F\u8ABF\u4E94\u8072", iv: [0, 3, 5, 7, 10] }, majpent: { n: "\u5927\u8ABF\u4E94\u8072", iv: [0, 2, 4, 7, 9] } };
+  const CHORDS = { maj: { n: "\u5927\u4E09\u548C\u5F26", iv: [0, 4, 7] }, min: { n: "\u5C0F\u4E09\u548C\u5F26", iv: [0, 3, 7] }, dom7: { n: "\u5C6C\u4E03\u548C\u5F26\uFF087\uFF09", iv: [0, 4, 7, 10] } };
+  const S = { mode: "strings", root: 0, scale: "major", chord: "maj", sharps: false, qStr: "6", target: 4, found: /* @__PURE__ */ new Set(), streak: 0, bad: null };
+  let ctx = null;
+  const cache = {};
+  function ac() {
+    if (!ctx) {
+      try {
+        ctx = new (window.AudioContext || window.webkitAudioContext)();
+      } catch (e) {
+      }
+    }
+    try {
+      if (navigator.audioSession) navigator.audioSession.type = "playback";
+    } catch (e) {
+    }
+    if (ctx && ctx.state === "closed") {
+      ctx = null;
+      for (const k in cache) delete cache[k];
+      return ac();
+    }
+    if (ctx && ctx.state !== "running") (function() {
+      try {
+        var p = ctx.resume();
+        if (p && p.catch) p.catch(function() {
+        });
+      } catch (e) {
+      }
+    })();
+    return ctx;
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && ctx && ctx.state !== "running") (function() {
+      try {
+        var p = ctx.resume();
+        if (p && p.catch) p.catch(function() {
+        });
+      } catch (e) {
+      }
+    })();
+  });
+  function buf(midi) {
+    if (cache[midi]) return cache[midi];
+    const c = ac();
+    const sr = c.sampleRate, f = 440 * Math.pow(2, (midi - 69) / 12), N = Math.round(sr / f), L = Math.floor(sr * 2.4);
+    const b = c.createBuffer(1, L, sr), d = b.getChannelData(0);
+    for (let i = 0; i < N; i++) d[i] = Math.random() * 2 - 1;
+    const decay = midi < 52 ? 0.998 : 0.996;
+    for (let i = N; i < L; i++) d[i] = decay * 0.5 * (d[i - N] + d[i - N + 1]);
+    return cache[midi] = b;
+  }
+  function pluck(midi, delay = 0, vol = 0.45) {
+    const c = ac();
+    if (!c) return;
+    const s = c.createBufferSource();
+    s.buffer = buf(midi);
+    const g = c.createGain();
+    g.gain.value = vol;
+    const lp = c.createBiquadFilter();
+    lp.type = "lowpass";
+    lp.frequency.value = 3200;
+    s.connect(lp).connect(g).connect(c.destination);
+    s.start(c.currentTime + delay);
+  }
+  function strum(midis, gap = 0.035) {
+    midis.forEach((m, i) => pluck(m, i * gap, 0.32));
+  }
+  const OPEN = [
+    { n: "Em", f: [0, 2, 2, 0, 0, 0], h: [0, 2, 3, 0, 0, 0], r: [5, 2], t: "\u7B2C 1 \u500B\u5B78\uFF5C2 \u6839\u624B\u6307\uFF0C6 \u689D\u5F26\u5168\u5237" },
+    { n: "Am", f: [-1, 0, 2, 2, 1, 0], h: [0, 0, 2, 3, 1, 0], r: [4], t: "\u7B2C 2 \u500B\u5B78\uFF5C\u5F9E\u7B2C 5 \u5F26\u958B\u59CB\u5237" },
+    { n: "C", f: [-1, 3, 2, 0, 1, 0], h: [0, 3, 2, 0, 1, 0], r: [4], t: "\u7B2C 3 \u500B\u5B78\uFF5C\u7B2C 6 \u5F26\u4E0D\u5F48" },
+    { n: "G", f: [3, 2, 0, 0, 0, 3], h: [2, 1, 0, 0, 0, 3], r: [5, 0], t: "\u7B2C 4 \u500B\u5B78\uFF5C6 \u689D\u5F26\u90FD\u8981\u97FF" },
+    { n: "D", f: [-1, -1, 0, 2, 3, 2], h: [0, 0, 0, 1, 3, 2], r: [3], t: "\u7B2C 5 \u500B\u5B78\uFF5C\u53EA\u5237\u7D30\u7684 4 \u689D\u5F26" },
+    { n: "A", f: [-1, 0, 2, 2, 2, 0], h: [0, 0, 1, 2, 3, 0], r: [4], t: "\u7B2C 6 \u500B\u5B78\uFF5C3 \u6839\u624B\u6307\u6392\u5728\u540C\u4E00\u683C" },
+    { n: "E", f: [0, 2, 2, 1, 0, 0], h: [0, 2, 3, 1, 0, 0], r: [5, 2, 0], t: "Em \u591A\u52A0\u98DF\u6307\uFF0C\u5C31\u5F9E\u6182\u50B7\u8B8A\u660E\u4EAE" },
+    { n: "Dm", f: [-1, -1, 0, 2, 3, 1], h: [0, 0, 0, 2, 3, 1], r: [3], t: "D \u7684\u6182\u50B7\u7248\u672C" },
+    { n: "Fmaj7", f: [-1, -1, 3, 2, 1, 0], h: [0, 0, 3, 2, 1, 0], r: [3], t: "\u8B5C\u4E0A\u5BEB F \u6642\uFF0C\u5148\u5F48\u5B83" }
+  ];
+  const COLOR = [
+    { n: "Cmaj7", f: [-1, 3, 2, 0, 0, 0], h: [0, 3, 2, 0, 0, 0], r: [4], t: "C \u62FF\u6389\u98DF\u6307\u5C31\u662F\u5B83" },
+    { n: "Dm7", f: [-1, -1, 0, 2, 1, 1], h: [0, 0, 0, 2, 1, 1], r: [3], t: "\u98DF\u6307\u540C\u6642\u58D3\u7B2C 1\u30012 \u5F26" },
+    { n: "Am7", f: [-1, 0, 2, 0, 1, 0], h: [0, 0, 2, 0, 1, 0], r: [4], t: "Am \u62FF\u6389\u7121\u540D\u6307" },
+    { n: "G7", f: [3, 2, 0, 0, 0, 1], h: [3, 2, 0, 0, 0, 1], r: [5, 0], t: "\u98DF\u6307\u6539\u6309\u7B2C 1 \u5F26\u7B2C 1 \u683C" },
+    { n: "C7", f: [-1, 3, 2, 3, 1, 0], h: [0, 3, 2, 4, 1, 0], r: [4], t: "C \u52A0\u5C0F\u6307\u5728\u7B2C 3 \u5F26" },
+    { n: "Em7", f: [0, 2, 2, 0, 3, 0], h: [0, 1, 2, 0, 3, 0], r: [5, 2], t: "Em \u518D\u52A0\u4E00\u6839\u624B\u6307" },
+    { n: "Bm7", f: [-1, 2, 0, 2, 0, 2], h: [0, 1, 0, 2, 0, 3], r: [4], t: "\u7C21\u6613 Bm7\uFF0C\u4E0D\u7528\u5C01\u9589" },
+    { n: "B7", f: [-1, 2, 1, 2, 0, 2], h: [0, 2, 1, 3, 0, 4], r: [4], t: "4 \u6839\u624B\u6307\u90FD\u7528\u5230" },
+    { n: "Esus4", f: [0, 2, 2, 2, 0, 0], h: [0, 2, 3, 4, 0, 0], r: [5, 2, 0], t: "\u901A\u5E38\u63A5\u8457\u5F48 E" },
+    { n: "Asus2", f: [-1, 0, 2, 2, 0, 0], h: [0, 0, 2, 3, 0, 0], r: [4], t: "A \u62FF\u6389\u7B2C 2 \u5F26\u7684\u624B\u6307\uFF0C\u8072\u97F3\u5F88\u958B\u95CA" },
+    { n: "Asus2/D", f: [-1, -1, 0, 2, 0, 0], h: [0, 0, 0, 2, 0, 0], r: [2], t: "\u53EA\u8981 1 \u6839\u624B\u6307\uFF0C\u5F9E\u7B2C 4 \u5F26\u958B\u59CB\u5237" }
+  ];
+  const EASY = [
+    { n: "Fm", f: [-1, -1, 3, 1, 1, 1], h: [0, 0, 3, 1, 1, 1], r: [3], b: { fr: 1, a: 2, z: 0 }, t: "\u7C21\u6613\u7248\uFF5C\u98DF\u6307\u58D3\u7B2C 1 \u683C\u7D30\u7684 3 \u689D\u5F26" },
+    { n: "F\u266Fm", f: [-1, -1, 4, 2, 2, 2], h: [0, 0, 3, 1, 1, 1], r: [3, 0], b: { fr: 2, a: 2, z: 0 }, t: "\u7C21\u6613\u7248\uFF5C\u98DF\u6307\u58D3\u7B2C 2 \u683C\u7D30\u7684 3 \u689D\u5F26\uFF0C\u7121\u540D\u6307\u6309\u7B2C 4 \u5F26\u7B2C 4 \u683C" },
+    { n: "A\u266D", f: [-1, -1, 1, 1, 1, 4], h: [0, 0, 1, 1, 1, 4], r: [2, 0], b: { fr: 1, a: 3, z: 1 }, t: "\u7C21\u6613\u7248\uFF5C\u98DF\u6307\u58D3\u7B2C 1 \u683C\u4E2D\u9593 3 \u689D\u5F26\uFF0C\u5C0F\u6307\u6309\u7B2C 1 \u5F26\u7B2C 4 \u683C" },
+    { n: "Bm", f: [-1, -1, 4, 4, 3, 2], h: [0, 0, 3, 4, 2, 1], r: [2], t: "\u7C21\u6613\u7248\uFF5C\u53EA\u5237\u7D30\u7684 4 \u689D\u5F26" },
+    { n: "B\u266D", f: [-1, -1, 3, 3, 3, 1], h: [0, 0, 2, 3, 4, 1], r: [2], t: "\u7C21\u6613\u7248\uFF5C\u53EA\u5237\u7D30\u7684 4 \u689D\u5F26" }
+  ];
+  const BARRE = [
+    { n: "F", f: [1, 3, 3, 2, 1, 1], h: [1, 3, 4, 2, 1, 1], r: [5, 2, 0], b: { fr: 1, a: 5, z: 0 }, t: "\u98DF\u6307\u58D3\u4F4F\u7B2C 1 \u683C\u5168\u90E8 6 \u689D\u5F26" },
+    { n: "Bm", f: [-1, 2, 4, 4, 3, 2], h: [0, 1, 3, 4, 2, 1], r: [4], b: { fr: 2, a: 4, z: 0 }, t: "\u98DF\u6307\u58D3\u4F4F\u7B2C 2 \u683C\uFF0C\u7B2C 6 \u5F26\u4E0D\u5F48" },
+    { n: "Cm", f: [-1, 3, 5, 5, 4, 3], h: [0, 1, 3, 4, 2, 1], r: [4], b: { fr: 3, a: 4, z: 0 }, t: "Bm \u7684\u5F62\u72C0\u5F80\u4E0A\u642C 1 \u683C", base: 3 },
+    { n: "G\uFF08\u7B2C 3 \u683C\uFF09", f: [3, 5, 5, 4, 3, 3], h: [1, 3, 4, 2, 1, 1], r: [5, 2, 0], b: { fr: 3, a: 5, z: 0 }, t: "F \u7684\u6309\u6CD5\u6574\u500B\u642C\u5230\u7B2C 3 \u683C", base: 3 }
+  ];
+  const U_OPEN = [
+    { n: "C", f: [0, 0, 0, 3], h: [0, 0, 0, 3], r: [2, 0], t: "\u7B2C 1 \u500B\u5B78\uFF5C\u53EA\u8981 1 \u6839\u624B\u6307" },
+    { n: "Am", f: [2, 0, 0, 0], h: [2, 0, 0, 0], r: [3, 0], t: "\u7B2C 2 \u500B\u5B78\uFF5C\u53EA\u8981 1 \u6839\u624B\u6307" },
+    { n: "F", f: [2, 0, 1, 0], h: [2, 0, 1, 0], r: [1], t: "\u7B2C 3 \u500B\u5B78\uFF5C2 \u6839\u624B\u6307" },
+    { n: "G", f: [0, 2, 3, 2], h: [0, 1, 3, 2], r: [3, 1], t: "\u7B2C 4 \u500B\u5B78\uFF5C3 \u6839\u624B\u6307\u6392\u6210\u5C0F\u4E09\u89D2" },
+    { n: "Em", f: [0, 4, 3, 2], h: [0, 3, 2, 1], r: [2], t: "3 \u6839\u624B\u6307\u659C\u659C\u6392\u4E0B\u4F86" },
+    { n: "Dm", f: [2, 2, 1, 0], h: [2, 3, 1, 0], r: [2], t: "3 \u6839\u624B\u6307" },
+    { n: "D", f: [2, 2, 2, 0], h: [1, 2, 3, 0], r: [2], t: "3 \u6839\u624B\u6307\u6392\u5728\u7B2C 2 \u683C" },
+    { n: "A", f: [2, 1, 0, 0], h: [2, 1, 0, 0], r: [3, 0], t: "2 \u6839\u624B\u6307" },
+    { n: "E", f: [1, 4, 0, 2], h: [1, 4, 0, 2], r: [2], t: "\u70CF\u514B\u9E97\u9E97\u4E0A\u6BD4\u8F03\u96E3\uFF0C\u6162\u6162\u4F86" }
+  ];
+  const U_COLOR = [
+    { n: "Cmaj7", f: [0, 0, 0, 2], h: [0, 0, 0, 2], r: [2], t: "C \u7684\u624B\u6307\u5F80\u56DE 1 \u683C" },
+    { n: "Fmaj7", f: [2, 4, 1, 0], h: [2, 4, 1, 0], r: [1], t: "\u8B5C\u4E0A\u5BEB Fmaj7\uFF0C\u4E5F\u53EF\u4EE5\u76F4\u63A5\u5F48 F" },
+    { n: "Dm7", f: [2, 2, 1, 3], h: [2, 3, 1, 4], r: [2], t: "Dm \u591A\u52A0\u5C0F\u6307" },
+    { n: "Am7", f: [0, 0, 0, 0], h: [0, 0, 0, 0], r: [0], t: "\u4E0D\u7528\u6309\uFF0C4 \u689D\u7A7A\u5F26\u5C31\u662F\u5B83" },
+    { n: "G7", f: [0, 2, 1, 2], h: [0, 2, 1, 3], r: [3], t: "3 \u6839\u624B\u6307\u6392\u6210\u5C0F\u4E09\u89D2" },
+    { n: "C7", f: [0, 0, 0, 1], h: [0, 0, 0, 1], r: [2], t: "\u53EA\u8981\u98DF\u6307\u6309\u7B2C 1 \u683C" },
+    { n: "Em7", f: [0, 2, 0, 2], h: [0, 1, 0, 2], r: [1], t: "2 \u6839\u624B\u6307" },
+    { n: "Esus4", f: [2, 4, 0, 2], h: [1, 3, 0, 2], r: [2, 1], t: "\u901A\u5E38\u63A5\u8457\u5F48 E" },
+    { n: "Fm", f: [1, 0, 1, 3], h: [1, 0, 2, 4], r: [1], t: "\u70CF\u514B\u9E97\u9E97\u4E0A\u4E0D\u96E3\uFF0C3 \u6839\u624B\u6307" }
+  ];
+  const U_HARD = [
+    { n: "Bm7", f: [2, 2, 2, 2], h: [1, 1, 1, 1], r: [0], b: { fr: 2, a: 3, z: 0 }, t: "\u98DF\u6307\u58D3\u4F4F\u7B2C 2 \u683C 4 \u689D\u5F26" },
+    { n: "B7", f: [2, 3, 2, 2], h: [1, 2, 1, 1], r: [0], b: { fr: 2, a: 3, z: 0 }, t: "Bm7 \u518D\u52A0\u4E2D\u6307" },
+    { n: "Bm", f: [4, 2, 2, 2], h: [3, 1, 1, 1], r: [3, 0], b: { fr: 2, a: 2, z: 0 }, t: "\u98DF\u6307\u58D3\u7B2C 2 \u683C 3 \u689D\u5F26\uFF0C\u7121\u540D\u6307\u6309\u7B2C 4 \u683C" },
+    { n: "B\u266D", f: [3, 2, 1, 1], h: [3, 2, 1, 1], r: [3, 0], b: { fr: 1, a: 1, z: 0 }, t: "\u98DF\u6307\u58D3\u7B2C 1 \u683C 2 \u689D\u5F26" },
+    { n: "Cm", f: [0, 3, 3, 3], h: [0, 1, 1, 1], r: [0], b: { fr: 3, a: 2, z: 0 }, t: "\u98DF\u6307\u58D3\u7B2C 3 \u683C 3 \u689D\u5F26" }
+  ];
+  const LIB_G = {}, LIB_U = {};
+  [...OPEN, ...COLOR, ...EASY, ...BARRE].forEach((c) => {
+    if (!LIB_G[c.n]) LIB_G[c.n] = c;
+  });
+  [...U_OPEN, ...U_COLOR, ...U_HARD].forEach((c) => {
+    if (!LIB_U[c.n]) LIB_U[c.n] = c;
+  });
+  LIB_G["Bb"] = LIB_G["B\u266D"];
+  LIB_U["Bb"] = LIB_U["B\u266D"];
+  let LIB = INST === "u" ? LIB_U : LIB_G;
+  const midisOf = (c) => {
+    const n = c.f.length, t = n === 4 ? TUN_U : TUN_G;
+    return c.f.map((fr, k) => fr < 0 ? null : t[n - 1 - k] + fr).filter((x) => x !== null);
+  };
+  function playChord(name) {
+    const c = LIB[name];
+    if (c) strum(midisOf(c));
+  }
+  function chordSVG(c, width) {
+    const n = c.f.length, W = 120, H = 132, sw = n === 4 ? 22 : 15.2, x0 = (W - (n - 1) * sw) / 2, y0 = 30, fh = 22, base = c.base || 1, R = n - 1;
+    let o = '<svg width="'.concat(width || W, '" viewBox="0 0 ').concat(W, " ").concat(H, '" aria-hidden="true">');
+    for (let i = 0; i < n; i++) o += '<line class="cd-str" x1="'.concat(x0 + i * sw, '" y1="').concat(y0, '" x2="').concat(x0 + i * sw, '" y2="').concat(y0 + 4 * fh, '"/>');
+    for (let j = 0; j <= 4; j++) o += '<line class="'.concat(j === 0 && base === 1 ? "cd-nut" : "cd-fr", '" x1="').concat(x0, '" y1="').concat(y0 + j * fh, '" x2="').concat(x0 + R * sw, '" y2="').concat(y0 + j * fh, '"/>');
+    if (base > 1) o += '<text class="cd-base" x="'.concat(x0 + R * sw + 6, '" y="').concat(y0 + fh * 0.65, '">').concat(base, "\u683C</text>");
+    if (c.b) {
+      const y = y0 + (c.b.fr - base + 0.5) * fh;
+      o += '<rect class="cd-barre" x="'.concat(x0 + (R - c.b.a) * sw - 7, '" y="').concat(y - 7, '" width="').concat((c.b.a - c.b.z) * sw + 14, '" height="14" rx="7"/>');
+    }
+    c.f.forEach((fr, k) => {
+      const s = R - k, x = x0 + k * sw;
+      if (fr < 0) o += '<text class="cd-x" x="'.concat(x, '" y="').concat(y0 - 9, '">\xD7</text>');
+      else if (fr === 0) o += '<circle class="cd-o" cx="'.concat(x, '" cy="').concat(y0 - 13, '" r="4.5"/>');
+      else {
+        const y = y0 + (fr - base + 0.5) * fh, onBarre = c.b && fr === c.b.fr && s <= c.b.a && s >= c.b.z, root = c.r.includes(s);
+        if (!onBarre || root) o += '<circle class="'.concat(root ? "cd-root" : "cd-dot", '" cx="').concat(x, '" cy="').concat(y, '" r="7"/>');
+        if ((!onBarre || root) && c.h[k]) o += '<text class="cd-fn" x="'.concat(x, '" y="').concat(y, '">').concat(c.h[k], "</text>");
+      }
+    });
+    return o + "</svg>";
+  }
+  function chordCard(c) {
+    const b = document.createElement("button");
+    b.className = "chord";
+    b.type = "button";
+    b.innerHTML = '<span class="nm">'.concat(c.n, "</span>").concat(chordSVG(c), '<span class="tip">').concat(c.t, "</span>");
+    b.onclick = () => strum(midisOf(c));
+    return b;
+  }
+  const HOWTO = {
+    g: { list: $("#howtoList").innerHTML, cap: $("#howtoCap").innerHTML, c: "Em" },
+    u: { list: "<li><b>\u76F4\u7DDA</b>\u662F 4 \u689D\u5F26\uFF1A\u6700\u5DE6\u908A\u662F<b>\u7B2C 4 \u5F26\uFF08G\uFF09</b>\uFF0C\u6700\u53F3\u908A\u662F<b>\u7B2C 1 \u5F26\uFF08A\uFF09</b>\u3002</li>\n   <li>\u70CF\u514B\u9E97\u9E97\u7684\u7B2C 4 \u5F26 G \u6BD4\u7B2C 3 \u5F26 C \u9084\u9AD8\uFF0C\u9019\u662F\u6B63\u5E38\u7684\u3002</li>\n   <li><b>\u6A6B\u7DDA</b>\u662F\u91D1\u5C6C\u689D\uFF0C\u5169\u689D\u6A6B\u7DDA\u4E2D\u9593\u53EB\u4E00<b>\u683C</b>\u3002\u6700\u4E0A\u9762\u7684\u7C97\u7DDA\u662F\u7434\u982D\u90A3\u7AEF\u3002</li>\n   <li><b>\u5713\u9EDE</b>\u662F\u8981\u6309\u7684\u4F4D\u7F6E\uFF0C\u88E1\u9762\u7684<b>\u6578\u5B57</b>\u662F\u7528\u54EA\u6839\u624B\u6307\u3002<b>\u7D05\u8272\u5713\u9EDE</b>\u662F\u6839\u97F3\u3002</li>\n   <li><b>\u25CB</b>\uFF1A\u9019\u689D\u5F26\u4E0D\u7528\u6309\uFF0C\u4F46\u8981\u5F48\u5230\u3002</li>", cap: "\u4E0A\u5716\u662F\u70CF\u514B\u9E97\u9E97\u7684 C\uFF1A\u7121\u540D\u6307\u6309\u7B2C 1 \u5F26\u7B2C 3 \u683C\uFF0C4 \u689D\u5F26\u5168\u90E8\u5237\u4E0B\u53BB\u3002", c: "C" }
+  };
+  function renderChordPage() {
+    const sets = INST === "u" ? [["#openChords", U_OPEN], ["#colorChords", U_COLOR], ["#barreChords", U_HARD]] : [["#openChords", OPEN], ["#colorChords", COLOR], ["#easyChords", EASY], ["#barreChords", BARRE]];
+    ["#openChords", "#colorChords", "#easyChords", "#barreChords"].forEach((id) => $(id).innerHTML = "");
+    sets.forEach(([id, arr]) => arr.forEach((c) => $(id).appendChild(chordCard(c))));
+    const h = HOWTO[INST];
+    $("#howtoList").innerHTML = h.list;
+    $("#howtoCap").innerHTML = h.cap;
+    $("#howtoDiagram").innerHTML = chordSVG(LIB[h.c], 180);
+    $("#howtoPlay").textContent = "\u807D " + h.c;
+  }
+  $("#howtoPlay").onclick = () => playChord(HOWTO[INST].c);
+  $("#pickPlay").onclick = () => {
+    const T = 48, i1 = 55, i2 = 60, i3 = 64;
+    [T, i1, i2, i1, i3, i1, i2, i1].forEach((m, i) => pluck(m, i * 0.3, 0.42));
+  };
+  const STRUMS = [
+    { n: "1. \u6BCF\u62CD\u5F80\u4E0B\u5237", p: ["D", "", "D", "", "D", "", "D", ""], t: "\u6700\u5148\u7DF4\u3002\u624B\u7167\u6A23\u4E0A\u4E0B\u64FA\uFF0C\u5F80\u4E0A\u6642\u4E0D\u78B0\u5F26\u3002" },
+    { n: "2. \u4E0B\u4E0A\u4F86\u56DE", p: ["D", "U", "D", "U", "D", "U", "D", "U"], t: "\u624B\u50CF\u9418\u64FA\uFF0C\u4E0B\u4E0A\u4E0D\u505C\u3002\u5F80\u4E0A\u53EA\u5237\u7D30\u7684\u5E7E\u689D\u5F26\u3002" },
+    { n: "3. \u6C11\u8B20", p: ["D", "", "D", "U", "", "U", "D", "U"], t: "\u5538\u300C\u4E0B\u3001\u4E0B\u4E0A\u3001\u4E0A\u4E0B\u4E0A\u300D\u3002\u5F48\u5531\u6700\u5E38\u7528\u7684\u7BC0\u594F\uFF0CLast Christmas\u3001\u300A\u96E8\u5929\u7684\u5C3E\u5DF4\u300B\u90FD\u7528\u5B83\u3002" },
+    { n: "4. \u6292\u60C5\u6162\u6B4C", p: ["D", "", "D", "U", "D", "U", "D", "U"], t: "\u6EAB\u67D4\u3001\u6D41\u66A2\uFF0C\u9069\u5408\u300A\u61C9\u8A72\u300B\u3001\u300A\u64C1\u62B1\u300B\u9019\u985E\u6162\u6B4C\u3002" },
+    { n: "5. \u52A0\u5207\u97F3", p: ["D", "", "X", "U", "", "U", "X", "U"], t: "\u7B2C 2\u30014 \u62CD\u7528\u5207\u97F3\uFF0C\u6709\u9F13\u7684\u611F\u89BA\uFF0C\u9069\u5408\u8F15\u5FEB\u7684\u6B4C\u3002" },
+    { n: "6. \u63DB\u548C\u5F26\u60B6\u97F3", p: ["D", "", "D", "U", "M", "U", "D", "U"], t: "\u4E2D\u9593\u7528\u5DE6\u624B\u60B6\u97F3\u5E36\u904E\uFF0C\u63DB\u548C\u5F26\u6642\u7279\u5225\u597D\u7528\u3002" },
+    { n: "7. \u5168\u90E8\u5F80\u4E0B", p: ["D", "D", "D", "D", "D", "D", "D", "D"], t: "\u6BCF\u534A\u62CD\u90FD\u5F80\u4E0B\u5237\uFF0C\u6709\u529B\u91CF\uFF0C\u9069\u5408\u6416\u6EFE\u3002" },
+    { n: "8. \u4E09\u62CD\u5B50", p: ["D", "", "D", "U", "D", "U"], t: "\u4E00\u5C0F\u7BC0\u6578 3 \u62CD\uFF0C\u83EF\u723E\u6ECB\u7684\u611F\u89BA\u3002" },
+    { n: "9. \u4E09\u9023\u97F3\u6162\u6B4C", p: ["X", "X", "X", "D", "D", "D", "X", "X", "X", "D", "D", "D"], d: 3, lb: ["1", "\u5566", "\u5566", "2", "\u5566", "\u5566", "3", "\u5566", "\u5566", "4", "\u5566", "\u5566"], t: "\u4E00\u62CD\u6578\u300C1 \u5566 \u5566\u300D\u3002\u4E00\u62CD\u5207\u97F3\u4E09\u4E0B\uFF0C\u4E0B\u4E00\u62CD\u5F80\u4E0B\u5237\u4E09\u4E0B\uFF0C\u300A\u4F60\u5728\u6211\u5FC3\u4E2D\u300B\u7528\u5B83\u3002" }
+  ];
+  const bLbl = (S2, i) => S2.lb ? S2.lb[i] : i % 2 ? "\u548C" : i / 2 + 1;
+  const SYM = { D: ["\u2193", "\u4E0B"], U: ["\u2191", "\u4E0A"], X: ["X", "\u5207\u97F3"], M: ["\u60B6", "\u60B6\u97F3"], "": ["\xB7", "\u7A7A"] };
+  function pluckShort(midi, t, vol) {
+    const c = ac();
+    if (!c) return;
+    const s = c.createBufferSource();
+    s.buffer = buf(midi);
+    const g = c.createGain();
+    const t0 = c.currentTime + t;
+    g.gain.setValueAtTime(vol, t0);
+    g.gain.exponentialRampToValueAtTime(1e-3, t0 + 0.07);
+    const lp = c.createBiquadFilter();
+    lp.type = "lowpass";
+    lp.frequency.value = 900;
+    s.connect(lp).connect(g).connect(c.destination);
+    s.start(t0);
+    s.stop(t0 + 0.1);
+  }
+  let strumIdx = 2, strumTimers = [];
+  function noiseHit(t) {
+    const c = ac();
+    if (!c) return;
+    const L = Math.floor(c.sampleRate * 0.06), b = c.createBuffer(1, L, c.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < L; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / L, 3);
+    const s = c.createBufferSource();
+    s.buffer = b;
+    const g = c.createGain();
+    g.gain.value = 0.5;
+    const f = c.createBiquadFilter();
+    f.type = "bandpass";
+    f.frequency.value = 1800;
+    s.connect(f).connect(g).connect(c.destination);
+    s.start(c.currentTime + t);
+  }
+  function renderStrumGrid() {
+    const P = STRUMS[strumIdx].p;
+    $("#strumGrid").style.gridTemplateColumns = "repeat(".concat(P.length, ",minmax(0,1fr))");
+    $("#strumGrid").innerHTML = P.map((x, i) => '<div data-i="'.concat(i, '">').concat(SYM[x][0], '<b class="sw">').concat(SYM[x][1], "</b><small>").concat(bLbl(STRUMS[strumIdx], i), "</small></div>")).join("");
+    $("#strumTip").textContent = STRUMS[strumIdx].t;
+    $$("#strumPick button").forEach((b, i) => b.setAttribute("aria-pressed", i === strumIdx));
+  }
+  $("#strumPick").innerHTML = STRUMS.map((x, i) => '<button type="button" data-i="'.concat(i, '">').concat(x.n, "</button>")).join("");
+  $("#strumPick").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    strumIdx = +b.dataset.i;
+    stopStrum();
+    renderStrumGrid();
+  });
+  function stopStrum() {
+    strumTimers.forEach(clearTimeout);
+    strumTimers = [];
+    $$("#strumGrid div").forEach((d) => d.classList.remove("on"));
+    $("#strumPlay").textContent = "\u64AD\u653E";
+  }
+  $("#strumPlay").onclick = () => {
+    if (strumTimers.length) {
+      stopStrum();
+      return;
+    }
+    const G = midisOf(LIB[$("#strumChord").value] || LIB["G"]), half = 60 / +$("#strumBpm").value / (STRUMS[strumIdx].d || 2), pat = STRUMS[strumIdx].p, bars = 4;
+    $("#strumPlay").textContent = "\u505C\u6B62";
+    for (let k = 0; k < pat.length * bars; k++) {
+      const x = pat[k % pat.length], t = k * half;
+      if (x === "D") G.forEach((m, i) => pluck(m, t + i * 0.012, 0.28));
+      else if (x === "U") G.slice(G.length > 4 ? 2 : 0).reverse().forEach((m, i) => pluck(m, t + i * 0.012, 0.2));
+      else if (x === "X") noiseHit(t);
+      else if (x === "M") {
+        G.forEach((m, i) => pluckShort(m, t + i * 0.01, 0.22));
+        noiseHit(t);
+      }
+      strumTimers.push(setTimeout(() => {
+        $$("#strumGrid div").forEach((d) => d.classList.toggle("on", +d.dataset.i === k % pat.length));
+      }, t * 1e3));
+    }
+    strumTimers.push(setTimeout(stopStrum, (pat.length * bars * half + 0.3) * 1e3));
+  };
+  renderStrumGrid();
+  const PAIRS_G = [["C", "Am"], ["C", "Fmaj7"], ["Am", "E"], ["Cmaj7", "Dm7"], ["Am", "Dm"], ["G", "Em"], ["G", "C"], ["D", "G"], ["Em", "C"], ["Fmaj7", "Em"]];
+  const PAIRS_U = [["C", "Am"], ["Am", "F"], ["F", "C"], ["G", "Em"], ["C", "G"], ["Am", "Dm"], ["G7", "C"], ["Cmaj7", "Dm7"]];
+  const FNAME = ["", "\u98DF\u6307", "\u4E2D\u6307", "\u7121\u540D\u6307", "\u5C0F\u6307"];
+  function fingerMap(c) {
+    const n = c.f.length, m = {};
+    c.f.forEach((fr, k) => {
+      const f = c.h[k];
+      if (fr > 0 && f) {
+        (m[f] = m[f] || []).push({ s: n - k, fr });
+      }
+    });
+    return m;
+  }
+  function posTxt(arr) {
+    if (arr.length > 1) {
+      const ss = arr.map((x) => x.s).sort((a, b) => a - b);
+      return "\u6A6B\u6309\u7B2C ".concat(arr[0].fr, " \u683C\uFF08\u7B2C ").concat(ss[0], "\uFF5E").concat(ss[ss.length - 1], " \u5F26\uFF09");
+    }
+    return "\u7B2C ".concat(arr[0].s, " \u5F26\u7B2C ").concat(arr[0].fr, " \u683C");
+  }
+  function movesOf(A, B) {
+    const a = fingerMap(A), b = fingerMap(B), out = [];
+    let stays = 0, shape = false;
+    const fs = [.../* @__PURE__ */ new Set([...Object.keys(a), ...Object.keys(b)])].map(Number).sort();
+    const singles = fs.length > 1 && fs.every((f) => a[f] && b[f] && a[f].length === 1 && b[f].length === 1);
+    if (singles) {
+      const d = a[fs[0]][0].s - b[fs[0]][0].s;
+      if (d !== 0 && fs.every((f) => a[f][0].fr === b[f][0].fr && a[f][0].s - b[f][0].s === d)) {
+        shape = true;
+        out.push('<span class="stay">\u5F62\u72C0\u5B8C\u5168\u4E0D\u8B8A</span>\uFF1A'.concat(fs.length, " \u6839\u624B\u6307\u4E00\u8D77\u5F80").concat(d > 0 ? "\u7D30\u5F26" : "\u7C97\u5F26", "\u79FB ").concat(Math.abs(d), " \u689D\u3002"));
+      }
+    }
+    fs.forEach((f) => {
+      const x = a[f], y = b[f], nm = "".concat(FNAME[f], "\uFF08").concat(f, "\uFF09");
+      if (x && y && posTxt(x) === posTxt(y)) {
+        stays++;
+        out.push('<span class="stay">'.concat(nm, "\u4E0D\u52D5</span>\uFF0C\u7576\u652F\u9EDE"));
+      } else if (x && y && x.length === 1 && y.length === 1 && x[0].s === y[0].s) out.push("".concat(nm, "\u6CBF\u8457\u7B2C ").concat(x[0].s, " \u5F26\u6ED1\u5230\u7B2C ").concat(y[0].fr, " \u683C\uFF0C\u4E0D\u8981\u62AC\u8D77\u4F86"));
+      else if (x && y) out.push("".concat(nm, "\u5F9E").concat(posTxt(x), "\u79FB\u5230").concat(posTxt(y)));
+      else if (x) out.push("".concat(nm, "\u653E\u958B"));
+      else out.push("".concat(nm, "\u65B0\u52A0\u5165\uFF1A").concat(y.length > 1 ? "" : "\u6309").concat(posTxt(y)));
+    });
+    if (!stays && !shape) out.unshift("\u9019\u7D44\u6C92\u6709\u53EF\u4EE5\u4E0D\u52D5\u7684\u624B\u6307\uFF0C\u7DF4\u300C\u6574\u500B\u5F62\u72C0\u4E00\u8D77\u843D\u4E0B\u300D\u3002");
+    return out;
+  }
+  function renderPair() {
+    const A = LIB[$("#chA").value], B = LIB[$("#chB").value];
+    if (!A || !B) return;
+    $("#pairView").innerHTML = '<div class="pairbox"><figure data-c="'.concat(A.n, '">').concat(A.n).concat(chordSVG(A, 100), '</figure><span class="arrow">\u2192</span><figure data-c="').concat(B.n, '">').concat(B.n).concat(chordSVG(B, 100), '</figure></div><ul class="moves">').concat(movesOf(A, B).map((x) => "<li>".concat(x, "</li>")).join(""), "</ul>");
+    showBest();
+  }
+  function fillPairs() {
+    const names = Object.keys(LIB).filter((n) => n !== "Bb");
+    const P = INST === "u" ? PAIRS_U : PAIRS_G;
+    fill($("#chA"), names.map((n) => [n, n]));
+    fill($("#chB"), names.map((n) => [n, n]));
+    $("#chA").value = P[0][0];
+    $("#chB").value = P[0][1];
+    $("#pairChips").innerHTML = P.map(([x, y]) => '<button type="button" class="chip" data-a="'.concat(x, '" data-b="').concat(y, '">').concat(x, " \u2192 ").concat(y, "</button>")).join("");
+    renderPair();
+  }
+  $("#chA").onchange = renderPair;
+  $("#chB").onchange = renderPair;
+  $("#pairChips").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    $("#chA").value = b.dataset.a;
+    $("#chB").value = b.dataset.b;
+    renderPair();
+  });
+  $("#pairView").addEventListener("click", (e) => {
+    const f = e.target.closest("figure[data-c]");
+    if (f) playChord(f.dataset.c);
+  });
+  const BKEY = "amanda-guitar-minute-v1";
+  let BEST = {};
+  try {
+    BEST = JSON.parse(localStorage.getItem(BKEY) || "{}") || {};
+  } catch (e) {
+    BEST = {};
+  }
+  const pairKey = () => INST + ":" + $("#chA").value + ">" + $("#chB").value;
+  function showBest() {
+    const v = BEST[pairKey()];
+    $("#minScore").textContent = "\u9019\u7D44\u6700\u4F73\u7D00\u9304\uFF1A".concat(v ? v + " \u6B21" : "\u2014");
+  }
+  let minTimer = null, minLeft = 60, minCount = 0;
+  $("#minStart").onclick = () => {
+    if (minTimer) {
+      clearInterval(minTimer);
+      minTimer = null;
+      $("#minStart").textContent = "\u958B\u59CB 60 \u79D2";
+      $("#minHit").disabled = true;
+      $("#minTime").textContent = "60";
+      return;
+    }
+    minLeft = 60;
+    minCount = 0;
+    $("#minHit").disabled = false;
+    $("#minHit").textContent = "\u63DB\u597D\u4E86 +1\uFF080\uFF09";
+    $("#minStart").textContent = "\u505C\u6B62";
+    $("#minTime").textContent = minLeft;
+    ac();
+    minTimer = setInterval(() => {
+      minLeft--;
+      $("#minTime").textContent = minLeft;
+      if (minLeft <= 0) {
+        clearInterval(minTimer);
+        minTimer = null;
+        pluck(76, 0, 0.5);
+        pluck(76, 0.25, 0.5);
+        $("#minHit").disabled = true;
+        $("#minStart").textContent = "\u518D\u4F86\u4E00\u6B21";
+        const k = pairKey(), old = BEST[k] || 0;
+        if (minCount > old) {
+          BEST[k] = minCount;
+          try {
+            localStorage.setItem(BKEY, JSON.stringify(BEST));
+          } catch (e) {
+          }
+        }
+        $("#minScore").textContent = "\u9019\u6B21 ".concat(minCount, " \u6B21\u3002") + (minCount > old ? "\u65B0\u7D00\u9304\uFF01" : "\u6700\u4F73\u7D00\u9304 ".concat(old, " \u6B21\u3002"));
+      }
+    }, 1e3);
+  };
+  $("#minHit").onclick = () => {
+    minCount++;
+    $("#minHit").textContent = "\u63DB\u597D\u4E86 +1\uFF08".concat(minCount, "\uFF09");
+  };
+  const BSTEPS = [
+    { n: "Fmaj7", f: [-1, -1, 3, 2, 1, 0], h: [0, 0, 3, 2, 1, 0], r: [3], t: "\u968E\u6BB5 1\uFF5C\u4E0D\u7528\u6A6B\u6309\uFF0C\u5148\u7FD2\u6163 F \u7684\u4F4D\u7F6E" },
+    { n: "\u5C0F F", f: [-1, -1, 3, 2, 1, 1], h: [0, 0, 3, 2, 1, 1], r: [3], b: { fr: 1, a: 1, z: 0 }, t: "\u968E\u6BB5 2\uFF5C\u98DF\u6307\u53EA\u58D3\u7B2C 1\u30012 \u5F26\uFF0C\u7DF4\u300C\u5C0F\u6A6B\u6309\u300D" },
+    { n: "Bm", f: [-1, 2, 4, 4, 3, 2], h: [0, 1, 3, 4, 2, 1], r: [4], b: { fr: 2, a: 4, z: 0 }, t: "\u968E\u6BB5 3\uFF5C\u58D3 5 \u689D\u5F26\uFF0C\u7B2C 6 \u5F26\u4E0D\u5F48" },
+    { n: "F", f: [1, 3, 3, 2, 1, 1], h: [1, 3, 4, 2, 1, 1], r: [5, 2, 0], b: { fr: 1, a: 5, z: 0 }, t: "\u968E\u6BB5 4\uFF5C\u5927\u6A6B\u6309\uFF0C6 \u689D\u5F26\u90FD\u58D3" }
+  ];
+  BSTEPS.forEach((c) => {
+    const card = chordCard(c);
+    const box = document.createElement("div");
+    box.style.display = "grid";
+    box.style.gap = "6px";
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn ghost";
+    btn.textContent = "\u9010\u689D\u807D";
+    btn.onclick = () => midisOf(c).forEach((m, i) => pluck(m, i * 0.7, 0.5));
+    box.append(card, btn);
+    $("#barreSteps").appendChild(box);
+  });
+  let drillT = [];
+  $("#drillStart").onclick = () => {
+    const running = $("#drillStart").textContent === "\u505C\u6B62";
+    drillT.forEach(clearTimeout);
+    drillT = [];
+    ac();
+    if (running) {
+      $("#drillStart").textContent = "\u958B\u59CB 10 \u6B21";
+      $("#drillWord").textContent = "\u6E96\u5099";
+      $("#drillWord").classList.remove("drill-on");
+      $("#drillCount").textContent = "";
+      return;
+    }
+    $("#drillStart").textContent = "\u505C\u6B62";
+    for (let i = 0; i < 10; i++) {
+      drillT.push(setTimeout(() => {
+        $("#drillWord").textContent = "\u58D3";
+        $("#drillWord").classList.add("drill-on");
+        $("#drillCount").textContent = "\u7B2C ".concat(i + 1, " / 10 \u6B21");
+        pluck(72, 0, 0.35);
+      }, i * 6e3));
+      drillT.push(setTimeout(() => {
+        $("#drillWord").textContent = "\u653E\u9B06";
+        $("#drillWord").classList.remove("drill-on");
+        pluck(64, 0, 0.25);
+      }, i * 6e3 + 3e3));
+    }
+    drillT.push(setTimeout(() => {
+      $("#drillWord").textContent = "\u5B8C\u6210";
+      $("#drillStart").textContent = "\u958B\u59CB 10 \u6B21";
+    }, 6e4));
+  };
+  $("#techNav").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (b) document.getElementById(b.dataset.jump).scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  const KEYS = [0, 7, 2, 9, 4];
+  const KN = { 0: "C", 7: "G", 2: "D", 9: "A", 4: "E" };
+  function family(k) {
+    return [0, 2, 4, 5, 7, 9].map((iv, i) => NN[(k + iv) % 12] + ["", "m", "m", "", "", "m"][i]);
+  }
+  $("#keyTable").innerHTML = KEYS.map((k) => '<tr><td class="k">'.concat(KN[k], " \u8ABF</td>").concat(family(k).map((c) => "<td>".concat(c, "</td>")).join(""), "</tr>")).join("");
+  const STR_G = [
+    { s: 6, n: "E", m: 40, side: "L", row: 2 },
+    { s: 5, n: "A", m: 45, side: "L", row: 1 },
+    { s: 4, n: "D", m: 50, side: "L", row: 0 },
+    { s: 3, n: "G", m: 55, side: "R", row: 0 },
+    { s: 2, n: "B", m: 59, side: "R", row: 1 },
+    { s: 1, n: "E", m: 64, side: "R", row: 2 }
+  ];
+  const STR_U = [
+    { s: 4, n: "G", m: 67, side: "L", row: 1 },
+    { s: 3, n: "C", m: 60, side: "L", row: 0 },
+    { s: 2, n: "E", m: 64, side: "R", row: 0 },
+    { s: 1, n: "A", m: 69, side: "R", row: 1 }
+  ];
+  const curSTR = () => INST === "u" ? STR_U : STR_G;
+  let tuneTimer = null;
+  function playString(st) {
+    clearTimeout(tuneTimer);
+    [0, 1.3, 2.6].forEach((d) => pluck(st.m, d, 0.55));
+    $$(".peg,.tunebtn").forEach((e) => e.classList.toggle("on", +e.dataset.s === st.s));
+    tuneTimer = setTimeout(() => $$(".peg,.tunebtn").forEach((e) => e.classList.remove("on")), 3800);
+  }
+  function renderTune() {
+    const U = INST === "u", STR = curSTR(), N = STR.length, W = 320, H = 360, rowsY = U ? [100, 180] : [80, 145, 210];
+    let o = '<svg width="'.concat(W, '" viewBox="0 0 ').concat(W, " ").concat(H, '" style="max-width:100%;height:auto" role="img" aria-label="').concat(U ? "\u70CF\u514B\u9E97\u9E97" : "\u5409\u4ED6", '\u7434\u982D\uFF0C\u9EDE\u65CB\u9215\u807D\u97F3">');
+    o += U ? '<path class="head-wood" d="M110 50 Q160 30 210 50 L200 275 L120 275 Z"/>' : '<path class="head-wood" d="M100 30 Q160 10 220 30 L205 275 L115 275 Z"/>';
+    o += '<rect class="board" x="'.concat(U ? 126 : 118, '" y="290" width="').concat(U ? 68 : 84, '" height="70"/>');
+    o += '<line class="nutl" x1="'.concat(U ? 124 : 116, '" y1="290" x2="').concat(U ? 196 : 204, '" y2="290"/>');
+    const nutX = (s) => U ? 135 + (4 - s) * 17 : 125 + (6 - s) * 14;
+    STR.forEach((st) => {
+      const px = U ? { 4: 126, 3: 142, 2: 178, 1: 194 }[st.s] : st.side === "L" ? 125 : 195, py = rowsY[st.row], w = U ? 1.4 : 0.8 + st.s * 0.3;
+      o += '<line class="tstr" x1="'.concat(px, '" y1="').concat(py, '" x2="').concat(nutX(st.s), '" y2="290" stroke-width="').concat(w.toFixed(1), '"/>');
+      o += '<line class="tstr" x1="'.concat(nutX(st.s), '" y1="290" x2="').concat(nutX(st.s), '" y2="360" stroke-width="').concat(w.toFixed(1), '"/>');
+      o += '<circle class="head-post" cx="'.concat(px, '" cy="').concat(py, '" r="6"/>');
+    });
+    STR.forEach((st) => {
+      const cx = st.side === "L" ? 48 : 272, py = rowsY[st.row];
+      o += '<line class="cd-fr" x1="'.concat(st.side === "L" ? 70 : 250, '" y1="').concat(py, '" x2="').concat(U ? st.side === "L" ? { 4: 120, 3: 136 }[st.s] : { 2: 184, 1: 200 }[st.s] : st.side === "L" ? 100 : 220, '" y2="').concat(py, '"/>');
+      o += '<g class="peg" data-s="'.concat(st.s, '" tabindex="0" role="button" aria-label="\u7B2C').concat(st.s, "\u5F26 ").concat(st.n, '"><circle cx="').concat(cx, '" cy="').concat(py, '" r="24"/><text class="pl" x="').concat(cx, '" y="').concat(py, '">').concat(st.n, '</text><text class="ps" x="').concat(cx, '" y="').concat(py + 40, '">\u7B2C ').concat(st.s, " \u5F26</text></g>");
+    });
+    STR.slice().sort((a, b) => b.s - a.s).forEach((st) => {
+      o += '<text class="nutlbl" x="'.concat(nutX(st.s), '" y="284">').concat(st.n, "</text>");
+    });
+    o += "</svg>";
+    $("#headstock").innerHTML = o;
+    $("#tuneBtns").innerHTML = STR.slice().sort((a, b) => b.s - a.s).map((st) => '<button class="tunebtn" type="button" data-s="'.concat(st.s, '"><span>\u7B2C ').concat(st.s, " \u5F26").concat(!U && st.s === 6 ? "\uFF08\u6700\u7C97\uFF09" : !U && st.s === 1 ? "\uFF08\u6700\u7D30\uFF09" : U && st.s === 4 ? "\uFF08\u9AD8\u97F3 G\uFF09" : "", "</span><b>").concat(st.n, "</b><span>\u9EDE\u4E00\u4E0B\u807D 3 \u6B21</span></button>")).join("");
+    $("#tuneIntro").innerHTML = U ? "\u9EDE\u7434\u982D\u4E0A\u7684\u65CB\u9215\uFF0C\u6703\u807D\u5230\u90A3\u689D\u5F26\u61C9\u8A72\u6709\u7684\u8072\u97F3\u3002\u70CF\u514B\u9E97\u9E97\u5DE6\u908A\u4E0A\u9762\u662F C\u3001\u4E0B\u9762\uFF08\u9760\u8FD1\u7434\u9838\uFF09\u662F G\uFF0C\u53F3\u908A\u4E0A\u9762\u662F E\u3001\u4E0B\u9762\u662F A\u3002\u5916\u5074\u7684\u5169\u689D\u5F26 G\u3001A \u63A5\u4E0B\u9762\u7684\u65CB\u9215\uFF0C\u4E2D\u9593\u7684\u5169\u689D\u5F26 C\u3001E \u63A5\u4E0A\u9762\u7684\u65CB\u9215\u3002\u7531\u7B2C 4 \u5F26\u5230\u7B2C 1 \u5F26\u662F <b>G C E A</b>\u3002" : "\u9EDE\u7434\u982D\u4E0A\u7684\u65CB\u9215\uFF0C\u6703\u807D\u5230\u90A3\u689D\u5F26\u61C9\u8A72\u6709\u7684\u8072\u97F3\u3002\u65CB\u9215\u548C\u5F26\u7684\u5C0D\u61C9\u8DDF\u59B3\u7684\u5409\u4ED6\u4E00\u6A23\uFF1A\u5DE6\u908A\u4E09\u500B\u7531\u4E0A\u5230\u4E0B\u662F D\u3001A\u3001E\uFF0C\u53F3\u908A\u4E09\u500B\u662F G\u3001B\u3001E\u3002";
+    $("#tuneTarget").innerHTML = U ? "\u76EE\u6A19\u662F\uFF1A4 \u5F26 G\u30013 \u5F26 C\u30012 \u5F26 E\u30011 \u5F26 A\u3002\u8ABF\u97F3 App \u8981\u5207\u63DB\u6210\u300C\u70CF\u514B\u9E97\u9E97\u300D\u6A21\u5F0F\u3002" : "\u76EE\u6A19\u662F\uFF1A6 \u5F26 E\u30015 \u5F26 A\u30014 \u5F26 D\u30013 \u5F26 G\u30012 \u5F26 B\u30011 \u5F26 E\u3002";
+  }
+  $("#headstock").addEventListener("click", (e) => {
+    const g = e.target.closest(".peg");
+    if (g) playString(curSTR().find((x) => x.s === +g.dataset.s));
+  });
+  $("#headstock").addEventListener("keydown", (e) => {
+    const g = e.target.closest(".peg");
+    if (g && (e.key === "Enter" || e.key === " ")) {
+      e.preventDefault();
+      playString(curSTR().find((x) => x.s === +g.dataset.s));
+    }
+  });
+  $("#tuneBtns").addEventListener("click", (e) => {
+    const b = e.target.closest(".tunebtn");
+    if (b) playString(curSTR().find((x) => x.s === +b.dataset.s));
+  });
+  const SONGS = [
+    {
+      t: "Last Christmas",
+      a: "Wham!",
+      lv: 1,
+      key: "\u593E capo 2 \u5C31\u8DDF\u539F\u5531\u4E00\u6A23\uFF08D \u8ABF\uFF09\uFF1B\u4E0D\u593E\u5C31\u662F C \u8ABF\uFF0C\u4F4E\u4E00\u9EDE\u6BD4\u8F03\u597D\u5531",
+      tip: "\u6574\u9996\u6B4C\u53EA\u6709 C \u2192 Am \u2192 Dm \u2192 G \u56DB\u500B\u548C\u5F26\u4E00\u76F4\u5FAA\u74B0\uFF0C\u6BCF\u500B\u548C\u5F26\u5F48 2 \u5C0F\u7BC0\u3002",
+      sw: [["D Bm Em A\uFF08\u539F\u8ABF\uFF0CBm \u8981\u6A6B\u6309\uFF09", "\u593E capo 2\uFF0C\u5F48 C Am Dm G"]],
+      st: {
+        prog: ["C", "C", "Am", "Am", "Dm", "Dm", "G", "G"],
+        txt: "\u9019\u662F Amanda \u5728\u5F71\u7247\u5B78\u7684\u5237\u6CD5\uFF1A<b>\u2193 \u2193\u2191 \u2191\u2193\u2191</b>\uFF0C\u5538\u300C\u4E0B\u3001\u4E0B\u4E0A\u3001\u4E0A\u4E0B\u4E0A\u300D\uFF0C\u6BCF\u500B\u548C\u5F26\u5237 2 \u6B21\u3002\u7A7A\u683C\u7684\u5730\u65B9\u624B\u7167\u6A23\u64FA\uFF0C\u53EA\u662F\u4E0D\u78B0\u5F26\u3002\u5148\u6162\u6162\u5237\uFF0C\u719F\u4E86\u518D\u52A0\u5FEB\u3002",
+        ps: [{ i: 2, bpm: 70, lbl: "\u7B2C 1 \u6B65\uFF1A\u4E0B\u3001\u4E0B\u4E0A\u3001\u4E0A\u4E0B\u4E0A\uFF08\u6162\u901F 70\uFF09" }, { i: 2, bpm: 100, lbl: "\u7B2C 2 \u6B65\uFF1A\u540C\u4E00\u500B\u5237\u6CD5\uFF0C\u52A0\u5FEB\u5230 100" }]
+      },
+      secs: [["\u524D\u594F", "C C Am Am / Dm Dm G G"], ["\u526F\u6B4C", "C C Am Am / Dm Dm G G \xD72"], ["\u4E3B\u6B4C", "C C Am Am / Dm Dm G G \xD72"], ["\u9806\u5E8F", "\u524D\u594F \u2192 \u526F\u6B4C \u2192 \u4E3B\u6B4C \u2192 \u526F\u6B4C \u2192 \u9593\u594F\uFF08\u540C\u524D\u594F\uFF09\u2192 \u4E3B\u6B4C \u2192 \u526F\u6B4C \u2192 \u526F\u6B4C\u91CD\u8907\u5230\u7D50\u675F"]]
+    },
+    {
+      t: "\u6539\u8B8A",
+      a: "\u8207\u975E\u9580",
+      lv: 2,
+      pk: {
+        txt: "\u7167\u59B3\u7D66\u7684\u8B5C\u6574\u7406\u7684\u64A5\u6CD5\u3002\u6BCF\u500B\u548C\u5F26\u64A5 2 \u5C0F\u7BC0\uFF1A\u7B2C 1 \u5C0F\u7BC0\u5F9E\u4F4E\u97F3\u5F80\u7D30\u5F26\u8D70\uFF0C\u7B2C 2 \u5C0F\u7BC0\u5F9E\u7B2C 1 \u5F26\u5F80\u56DE\u8D70\u3002\u300C\xB7\u300D\u662F\u8B93\u524D\u4E00\u500B\u97F3\u7E7C\u7E8C\u97FF\u3002",
+        ps: [
+          { lbl: "\u7B2C 1 \u6B65\uFF1A\u4E00\u62CD\u64A5\u4E00\u9846\uFF08\u6162\u901F 70\uFF09", bpm: 70, p: ["T", "", "3", "", "2", "", "1", ""], prog: ["Asus2", "Asus2", "Esus4", "Esus4", "Asus2/D", "Asus2/D", "Asus2", "Asus2", "C", "C", "G", "G", "C", "C", "Am", "Am", "D", "D"] },
+          { lbl: "\u7B2C 2 \u6B65\uFF1A\u539F\u8B5C\u7684\u64A5\u6CD5\uFF08\u6162\u901F 80\uFF09", bpm: 80, p: ["T", "", "4", "2", "", "3", "", "4", "1", "", "2", "3", "", "4", "3", "2"], prog: ["Asus2", "Esus4", "Asus2/D", "Asus2", "C", "G", "C", "Am", "D"] },
+          { lbl: "\u7B2C 3 \u6B65\uFF1A\u539F\u8B5C\u7684\u64A5\u6CD5\uFF08\u539F\u901F 130\uFF09", bpm: 130, p: ["T", "", "4", "2", "", "3", "", "4", "1", "", "2", "3", "", "4", "3", "2"], prog: ["Asus2", "Esus4", "Asus2/D", "Asus2", "C", "G", "C", "Am", "D"] }
+        ]
+      },
+      key: "A \u8ABF\uFF0C\u6A19\u6E96\u8ABF\u97F3\uFF0C\u4E0D\u7528\u593E capo",
+      tip: "\u4E3B\u6B4C\u4E09\u500B\u548C\u5F26\u90FD\u5728\u7B2C 2 \u683C\u9644\u8FD1\uFF0C\u624B\u6307\u79FB\u52D5\u5F88\u5C11\uFF1B\u526F\u6B4C\u63DB\u6210 C\u3001G\u3001Am\u3001D \u56DB\u500B\u57FA\u672C\u548C\u5F26\u3002",
+      sw: [["\u5206\u6563\u548C\u5F26\uFF08\u539F\u8B5C\u4E00\u9846\u4E00\u9846\u64A5\uFF09", "\u5148\u7528\u5237\u7684\uFF0C\u719F\u4E86\u518D\u5B78\u64A5\u6CD5"]],
+      st: {
+        prog: ["Asus2", "Asus2", "Esus4", "Esus4", "Asus2/D", "Asus2/D", "Asus2", "Asus2", "C", "C", "G", "G", "C", "C", "G", "G", "C", "C", "Am", "Am", "D", "D"],
+        txt: "\u539F\u8B5C\u901F\u5EA6\u5F88\u5FEB\uFF08\u6BCF\u5206\u9418 130 \u62CD\uFF09\uFF0C\u800C\u4E14\u662F\u7528\u64A5\u7684\u3002\u5148\u7528\u5237\u7684\u628A\u548C\u5F26\u9806\u5E8F\u8A18\u719F\uFF1A\u793A\u7BC4\u6703\u5F48\u4E00\u6B21\u4E3B\u6B4C\u7684\u548C\u5F26\uFF0C\u518D\u63A5\u4E00\u6B21\u526F\u6B4C\u3002Asus2/D \u53EA\u5237\u7D30\u7684 4 \u689D\u5F26\u3002",
+        ps: [{ i: 0, bpm: 70, lbl: "\u7B2C 1 \u6B65\uFF1A\u6BCF\u62CD\u5F80\u4E0B\u5237\uFF08\u6162\u901F 70\uFF09" }, { i: 2, bpm: 100, lbl: "\u7B2C 2 \u6B65\uFF1A\u6C11\u8B20\u5237\u6CD5\uFF08100\uFF09" }]
+      },
+      secs: [["\u524D\u594F", "Asus2 Asus2 Asus2 Asus2"], ["\u4E3B\u6B4C\uFF08\u5F48 2 \u6B21\uFF09", "Asus2 Asus2 Asus2 Asus2 / Esus4 Esus4 Asus2/D Asus2/D / Asus2/D Asus2/D Asus2 Asus2 / Asus2 Asus2"], ["\u526F\u6B4C", "C C G G / C C G G / C C Am Am / D D D D"], ["\u9806\u5E8F", "\u524D\u594F \u2192 \u4E3B\u6B4C \u2192 \u4E3B\u6B4C \u2192 \u526F\u6B4C\uFF0C\u6700\u5F8C\u7684 D \u62C9\u9577\u7D50\u675F"]]
+    },
+    {
+      t: "\u5922\u7530",
+      a: "\u9F4A\u8C6B\u3001\u6F58\u8D8A\u96F2",
+      lv: 2,
+      key: "Am \u8ABF\uFF08\u539F\u8ABF\uFF09\uFF0C\u4E0D\u7528\u593E capo",
+      tip: "\u6574\u9996\u5728 Am\u3001G\u3001C\u3001Dm\u3001Em \u4E4B\u9593\uFF0C\u6700\u5F8C\u4E00\u53E5\u505C\u5728 D \u518D\u56DE\u5230 Am\u3002",
+      sw: [["F", "Fmaj7"]],
+      st: {
+        prog: ["Am", "G", "Am", "Am", "G", "C", "Dm", "Am", "Dm", "Em", "Am", "Am"],
+        txt: "\u8B5C\u4E0A\u6C92\u6709\u5BEB\u5237\u6CD5\uFF0C\u5148\u7528\u59B3\u6703\u7684\u300C\u4E0B\u3001\u4E0B\u4E0A\u3001\u4E0A\u4E0B\u4E0A\u300D\u3002\u9019\u9996\u548C\u5F26\u63DB\u5F97\u6BD4\u8F03\u5FEB\uFF0C\u5148\u7528\u6162\u901F\u3002\u793A\u7BC4\u5F48\u7684\u662F\u4E3B\u6B4C\u3002",
+        ps: [{ i: 0, bpm: 60, lbl: "\u7B2C 1 \u6B65\uFF1A\u6BCF\u62CD\u5F80\u4E0B\u5237\uFF08\u6162\u901F 60\uFF09" }, { i: 2, bpm: 72, lbl: "\u7B2C 2 \u6B65\uFF1A\u4E0B\u3001\u4E0B\u4E0A\u3001\u4E0A\u4E0B\u4E0A\uFF0872\uFF09" }]
+      },
+      secs: [["\u4E3B\u6B4C\uFF082 \u6B21\uFF09", "Am G Am / Am G C / Dm Am / Dm Em Am"], ["\u526F\u6B4C\uFF082 \u6B21\uFF09", "Am G C / Dm Em Am / Fmaj7 G Am"], ["\u63A5", "D Am"], ["\u6700\u5F8C\u4E00\u53E5", "Am G Am / Am G Am"], ["\u9806\u5E8F", "\u4E3B\u6B4C \xD72 \u2192 \u526F\u6B4C \xD72 \u2192 D Am \u2192 \u6700\u5F8C\u4E00\u53E5"]]
+    },
+    {
+      t: "\u8D70\u5728\u96E8\u4E2D",
+      a: "\u9F4A\u8C6B",
+      lv: 3,
+      key: "Gm \u8ABF\uFF08\u539F\u8ABF\uFF09\u3002\u5409\u4ED6\u593E capo 3\uFF0C\u4E0B\u9762\u7684\u548C\u5F26\u90FD\u662F\u593E capo \u5F8C\u7684\u6309\u6CD5\uFF0C\u807D\u8D77\u4F86\u5C31\u662F\u539F\u8ABF",
+      tip: "\u548C\u5F26\u591A\uFF0C\u5148\u7DF4\u4E3B\u6B4C\uFF1AEm \u2192 Am \u2192 D \u2192 G7 \u2192 C\u3002",
+      sw: [["Gm Cm B\u266D E\u266D\uFF08\u539F\u8ABF\uFF0C\u5E7E\u4E4E\u90FD\u8981\u6A6B\u6309\uFF09", "\u593E capo 3\uFF0C\u5F48 Em Am G C"], ["D\u3001D5\u3001D7\uFF08\u593E capo \u5F8C\u8B8A B\uFF09", "B7"], ["Am\uFF08\u593E capo \u5F8C\u8B8A F\u266Fm\uFF09", "F\u266Fm \u7C21\u6613\u7248"], ["G\u266F\uFF08\u593E capo \u5F8C\u8B8A F\uFF09", "Fmaj7"]],
+      st: {
+        prog: ["Em", "Em", "Em", "Am", "D", "G7", "C", "Am", "B7", "C", "B7", "B7"],
+        txt: "\u8B5C\u4E0A\u6C92\u6709\u5BEB\u5237\u6CD5\u3002\u9019\u9996\u662F\u6162\u6B4C\uFF0C\u5148\u6BCF\u62CD\u5F80\u4E0B\u5237\uFF0C\u719F\u4E86\u63DB\u6210\u6292\u60C5\u5237\u6CD5\u3002\u793A\u7BC4\u5F48\u7684\u662F\u7B2C\u4E00\u6BB5\u4E3B\u6B4C\u3002",
+        ps: [{ i: 0, bpm: 60, lbl: "\u7B2C 1 \u6B65\uFF1A\u6BCF\u62CD\u5F80\u4E0B\u5237\uFF08\u6162\u901F 60\uFF09" }, { i: 3, bpm: 72, lbl: "\u7B2C 2 \u6B65\uFF1A\u6292\u60C5\u5237\u6CD5\uFF0872\uFF09" }]
+      },
+      secs: [["\u524D\u594F\uFF08\u53EF\u4EE5\u5148\u8DF3\u904E\uFF09", "Em Em Em B7 / E Bm B7 Em B7 / Bm Bm Em D / D B7 B7 B7 / B7 Em Em Em"], ["\u4E3B\u6B4C 1", "Em Em Em Am / D G7 C Am / B7 C B7 B7"], ["\u4E3B\u6B4C 2", "Em Em Em Am / D G7 C F\u266Fm / B7 Em Em"], ["\u526F\u6B4C", "Em E Am Fmaj7 / D B7 Em Em Am D / G C Am B7 / Em Em Em Am D / G C Am B7 B7 B7 B7"], ["\u4E3B\u6B4C 3", "Em Em Em Am / D G7 C F\u266Fm / B7 B7 Em Em Em Am"], ["\u5C3E\u594F", "D G Em F\u266Fm / Bm Em Am B7 / B7 Em Em E"], ["\u9806\u5E8F", "\u524D\u594F \u2192 \u4E3B\u6B4C 1 \u2192 \u4E3B\u6B4C 2 \u2192 \u526F\u6B4C \u2192 \u4E3B\u6B4C 3 \u2192 \u5C3E\u594F"]]
+    },
+    {
+      t: "\u9BAE\u82B1",
+      a: "\u56DE\u6625\u4E39",
+      lv: 2,
+      key: "\u8B5C\u662F C \u8ABF\u6307\u578B\u3002\u593E capo 4 \u8DDF\u539F\u5531\u4E00\u6A23\uFF08E \u8ABF\uFF09\uFF1B\u5973\u751F\u5EFA\u8B70\u593E capo 7\uFF08G \u8ABF\uFF09",
+      tip: "\u6574\u9996\u5E7E\u4E4E\u90FD\u662F C\u3001Em\u3001Am\u3001F\u3001G \u5FAA\u74B0\uFF0C\u53EA\u6709\u7D50\u5C3E\u6709\u4E00\u500B A\u266D\u3002\u958B\u982D\u5169\u53E5\u6C92\u6709\u548C\u5F26\u3002",
+      sw: [["F", "Fmaj7"], ["A\u266D\uFF08\u8981\u6A6B\u6309\uFF09", "A\u266D \u7C21\u6613\u7248"]],
+      st: {
+        prog: ["C", "C", "G", "G", "Am", "Am", "Fmaj7", "Fmaj7"],
+        txt: "\u8B5C\u4E0A\u7684\u53C3\u8003\u5237\u6CD5\u6709\u5207\u97F3\uFF0C\u5148\u7528\u59B3\u6703\u7684\u300C\u4E0B\u3001\u4E0B\u4E0A\u3001\u4E0A\u4E0B\u4E0A\u300D\u3002\u539F\u66F2\u901F\u5EA6 103\uFF0C\u5148\u653E\u6162\u3002\u793A\u7BC4\u5F48\u7684\u662F\u526F\u6B4C\u7B2C\u4E00\u53E5\u3002",
+        ps: [{ i: 2, bpm: 80, lbl: "\u7B2C 1 \u6B65\uFF1A\u4E0B\u3001\u4E0B\u4E0A\u3001\u4E0A\u4E0B\u4E0A\uFF08\u6162\u901F 80\uFF09" }, { i: 2, bpm: 103, lbl: "\u7B2C 2 \u6B65\uFF1A\u540C\u4E00\u500B\u5237\u6CD5\uFF0C\u539F\u901F 103" }]
+      },
+      secs: [["\u524D\u594F\uFF082 \u6B21\uFF09", "C C Em Em / Am Am Fmaj7 Fmaj7"], ["\u4E3B\u6B4C", "C C Em Em / Am Am Fmaj7 Fmaj7 \xD73 / C C Em Em / Am Am / Fmaj7 Fmaj7"], ["\u526F\u6B4C", "C C G G / Am Am Fmaj7 Fmaj7 / C C G G / Am Am / Fmaj7 Fmaj7 C C / Em Em Am Am / Fmaj7 Fmaj7 G G / Am Am Fmaj7 Fmaj7 A\u266D"], ["\u9593\u594F\uFF082 \u6B21\uFF09", "C C G G / Am Am Fmaj7 Fmaj7"], ["\u6700\u5F8C\u526F\u6B4C", "C C G G / Am Am Fmaj7 Fmaj7 / C C G G / Am Am / Fmaj7 Fmaj7 C C / G G Am Am / Fmaj7 Fmaj7 G G / Am Am / Fmaj7 Fmaj7 A\u266D C"], ["\u9806\u5E8F", "\u524D\u594F \u2192 \u4E3B\u6B4C \u2192 \u526F\u6B4C \u2192 \u9593\u594F \u2192 \u6700\u5F8C\u526F\u6B4C"]]
+    },
+    {
+      t: "\u96E8\u5929\u7684\u5C3E\u5DF4",
+      a: "\u9673\u7DBA\u8C9E",
+      lv: 1,
+      key: "G \u8ABF\uFF0C\u4E0D\u7528\u593E capo",
+      tip: "\u5168\u90E8\u662F\u57FA\u672C\u548C\u5F26\uFF0C\u6700\u9069\u5408\u7576\u7B2C\u4E00\u9996\u6B4C\u3002A \u548C\u5F26\u662F 3 \u6839\u624B\u6307\u6392\u5728\u7B2C 2 \u683C\u3002",
+      sw: [],
+      secs: [["\u524D\u594F", "G Am Am G \xD72"], ["\u4E3B\u6B4C", "G Am / Am G / Em A / C D G"], ["\u9593\u594F", "G Am Am G"], ["\u6700\u5F8C\u4E00\u6BB5", "G Am / Am G / Em A / C D G / C D G / C D G"]]
+    },
+    {
+      t: "\u64C1\u62B1",
+      a: "\u4E94\u6708\u5929",
+      lv: 1,
+      key: "\u8B5C\u662F C \u8ABF\u5F62\u72C0\u3002\u5973\u751F\u5EFA\u8B70\u593E capo 5\uFF08\u8B8A F \u8ABF\uFF09",
+      tip: "\u6574\u9996\u53EA\u6709 4 \u500B\u548C\u5F26\u4E00\u76F4\u5FAA\u74B0\u3002",
+      sw: [],
+      secs: [["\u5168\u66F2", "Fmaj7 Em / Dm7 C \xD7\u4E00\u76F4\u91CD\u8907"]]
+    },
+    {
+      t: "\u61C9\u8A72",
+      a: "\u694A\u4E43\u6587",
+      lv: 1,
+      key: "C \u8ABF\uFF0C\u5973\u751F\u4E0D\u7528\u593E capo",
+      tip: "Cmaj7 \u5C31\u662F C \u62FF\u6389\u98DF\u6307\uFF0C\u6BD4 C \u9084\u597D\u6309\u3002",
+      sw: [["C", "\u524D\u594F\u548C\u4E3B\u6B4C\u90FD\u7528 Cmaj7"]],
+      secs: [["\u524D\u594F", "Cmaj7 Cmaj7 Fmaj7 Fmaj7 / Dm7 Dm7 Cmaj7 Cmaj7"], ["\u4E3B\u6B4C", "Cmaj7 Cmaj7 Fmaj7 / Fmaj7 Dm7 Dm7 Cmaj7 Cmaj7 \xD72"], ["\u526F\u6B4C", "Fmaj7 Dm7 Cmaj7 Cmaj7 \xD72"], ["\u6700\u5F8C", "Fmaj7 Dm7 C C / Fmaj7 Dm7 C C"]]
+    },
+    {
+      t: "\u4F86\u4E0D\u53CA",
+      a: "\u9673\u73CA\u59AE",
+      lv: 1,
+      key: "C \u8ABF",
+      tip: "4 \u500B\u548C\u5F26\u5FAA\u74B0\u3002A \u548C\u5F26\u5B78\u6703\u5C31\u80FD\u5F48\u3002",
+      sw: [],
+      secs: [["\u5168\u66F2", "Fmaj7 G Cmaj7 A \xD7\u4E00\u76F4\u91CD\u8907"], ["\u526F\u6B4C\u5C3E", "Fmaj7 G Fmaj7 G"]]
+    },
+    {
+      t: "\u61F7\u5FF5",
+      a: "\u738B\u83F2",
+      lv: 2,
+      key: "C \u8ABF",
+      tip: "\u526F\u6B4C\u7684 Am \u2192 Fmaj7 \u2192 Dm \u2192 G \u5F88\u597D\u807D\u3002",
+      sw: [["C/E", "C"], ["G/B", "G"], ["F", "Fmaj7"]],
+      secs: [["\u524D\u594F", "C Fmaj7 / Dm G Fmaj7 G \xD72"], ["\u4E3B\u6B4C", "C Fmaj7 / Dm G / Fmaj7 G \xD74"], ["\u526F\u6B4C", "Am Fmaj7 / Dm G C / Am Fmaj7 / G Am G"], ["\u9593\u594F", "Em Fmaj7 G C / Em Fmaj7 G G"]]
+    },
+    {
+      t: "\u7D04\u5B9A",
+      a: "\u738B\u83F2",
+      lv: 2,
+      key: "C \u8ABF",
+      tip: "G \u2192 G7 \u53EA\u8981\u628A\u98DF\u6307\u79FB\u5230\u7B2C 1 \u5F26\u7B2C 1 \u683C\u3002",
+      sw: [["F", "Fmaj7"]],
+      secs: [["\u4E3B\u6B4C", "C G Am Em / Fmaj7 Em Am / Fmaj7 G \xD72"], ["\u526F\u6B4C", "C Am / Fmaj7 Dm7 G G7 / Em Am Em Am / Fmaj7 Dm7 G G7 / C Am / Fmaj7 Dm7 G G7 / Em Am Em Am / Fmaj7 G C"]]
+    },
+    {
+      t: "\u7D14\u60C5\u9752\u6625\u5922",
+      a: "\u53F0\u8A9E\u6B4C",
+      lv: 2,
+      key: "C \u8ABF",
+      tip: "E \u548C\u5F26\u51FA\u73FE\u6642\u662F\u60C5\u7DD2\u6700\u9AD8\u7684\u5730\u65B9\u3002",
+      sw: [["F", "Fmaj7"]],
+      secs: [["\u4E3B\u6B4C", "C Am Fmaj7 C Am / Em Dm G / C Am Fmaj7 Dm G C"], ["\u526F\u6B4C", "C Am Fmaj7 E / C Am Dm G / C Am Fmaj7 Dm G C"], ["\u9593\u594F", "Am Em Dm G / Am7 Em Fmaj7 G C"]]
+    },
+    {
+      t: "\u9EBB\u9189",
+      a: "\u738B\u83F2",
+      lv: 2,
+      pk: {
+        txt: "\u6700\u5E38\u7528\u7684\u5206\u6563\u548C\u5F26\u3002\u5148\u4E00\u62CD\u64A5\u4E00\u9846\uFF0C\u9806\u4E86\u518D\u63DB\u6210\u6BCF\u534A\u62CD\u4E00\u9846\u3002\u793A\u7BC4\u5F48\u4E3B\u6B4C\u7684 C\u3001Am\uFF0C\u518D\u63A5\u526F\u6B4C\u7684 Cmaj7\u3001Dm7\u3002",
+        ps: [
+          { lbl: "\u7B2C 1 \u6B65\uFF1A\u4E00\u62CD\u64A5\u4E00\u9846\uFF08\u6162\u901F 60\uFF09", bpm: 60, p: ["T", "", "3", "", "2", "", "1", ""], prog: ["C", "C", "Am", "Am", "Cmaj7", "Dm7", "Cmaj7", "Dm7"] },
+          { lbl: "\u7B2C 2 \u6B65\uFF1AT 3 2 3 1 3 2 3\uFF0872\uFF09", bpm: 72, p: ["T", "3", "2", "3", "1", "3", "2", "3"], prog: ["C", "C", "Am", "Am", "Cmaj7", "Dm7", "Cmaj7", "Dm7"] }
+        ]
+      },
+      key: "\u5973\u751F\u593E capo 2\uFF08\u8B8A D \u8ABF\uFF09",
+      tip: "\u526F\u6B4C Cmaj7 \u2194 Dm7 \u4F86\u56DE\uFF0C\u5169\u500B\u90FD\u5F88\u597D\u6309\u3002",
+      sw: [["F/C", "Fmaj7"], ["F", "Fmaj7"], ["F/G", "G"], ["Fm", "Fm \u7C21\u6613\u7248"]],
+      secs: [["\u524D\u594F", "C C C C / Fmaj7 Fmaj7 Fmaj7 Fmaj7"], ["\u4E3B\u6B4C", "C C Am Am \xD72"], ["\u526F\u6B4C", "Cmaj7 Dm7 Cmaj7 Dm7 \xD72"], ["\u7B2C\u4E8C\u6BB5", "Em Dm / Em Dm Em Dm"], ["\u9593\u594F", "Fmaj7 Fmaj7 Em Em / Fmaj7 Fmaj7 G G"], ["\u6700\u5F8C", "C C Fmaj7 Fmaj7 / C C Fmaj7 Fm C"]]
+    },
+    {
+      t: "\u60B6",
+      a: "\u738B\u83F2",
+      lv: 2,
+      key: "C \u8ABF\uFF0C\u6216\u593E capo 2",
+      tip: "\u6700\u5F8C\u4E00\u6BB5\u7684 Bm \u5148\u7528\u7C21\u6613\u7248\u3002",
+      sw: [["F", "Fmaj7"], ["Bm", "Bm \u7C21\u6613\u7248"]],
+      secs: [["\u524D\u594F", "C G Am Fmaj7 \xD72"], ["\u4E3B\u6B4C", "Am Fmaj7 Dm Fmaj7 \xD72"], ["\u63A5\u526F\u6B4C", "C G Am Fmaj7 / C G Am Fmaj7"], ["\u6700\u5F8C\u4E00\u6BB5", "D A Bm G / D A Bm G"], ["\u5C3E\u594F", "Am Fmaj7 Dm Fmaj7 G \xD72"]]
+    },
+    {
+      t: "\u4F60\u5728\u6211\u5FC3\u4E2D",
+      a: "\u738B\u83F2",
+      lv: 2,
+      key: "Am \u8ABF\uFF08\u539F\u8ABF\uFF09\uFF0C\u4E0D\u7528\u593E capo",
+      tip: "Am \u2192 C \u2192 D \u7684\u524D\u594F\u91CD\u8907 4 \u6B21\uFF0C\u5148\u7DF4\u719F\u9019\u6BB5\u3002\u526F\u6B4C\u7684 Bm7 \u7528\u7C21\u6613\u7248\u3002",
+      sw: [["F", "Fmaj7"], ["Bm7", "\u7C21\u6613 Bm7\uFF0C\u4F86\u4E0D\u53CA\u63DB\u5C31\u6574\u5C0F\u7BC0\u5F48 E"]],
+      st: {
+        prog: ["Am", "C D", "Am", "C D", "Fmaj7 Em", "Am", "Fmaj7 Dm", "Bm7 E", "Am", "Dm", "E", "E"],
+        txt: "\u9019\u9996\u662F\u4E09\u9023\u97F3\u7684\u6162\u6B4C\uFF0C\u4E00\u62CD\u6578\u300C1 \u5566 \u5566\u300D\u3002\u8B5C\u4E0A\u7684\u53C3\u8003\u5237\u6CD5\u662F\uFF1A\u4E00\u62CD\u5207\u97F3\u4E09\u4E0B\uFF08X X X\uFF09\uFF0C\u4E0B\u4E00\u62CD\u5F80\u4E0B\u5237\u4E09\u4E0B\uFF08\u2193 \u2193 \u2193\uFF09\u3002\u5148\u6BCF\u62CD\u5F80\u4E0B\u5237\u4E00\u6B21\uFF0C\u719F\u4E86\u518D\u63DB\u4E09\u9023\u97F3\u3002\u793A\u7BC4\u5F48\u524D\u594F\u5169\u6B21\uFF0C\u518D\u63A5\u526F\u6B4C\u3002",
+        ps: [{ i: 0, bpm: 60, lbl: "\u7B2C 1 \u6B65\uFF1A\u6BCF\u62CD\u5F80\u4E0B\u5237\uFF08\u6162\u901F 60\uFF09" }, { i: 8, bpm: 60, lbl: "\u7B2C 2 \u6B65\uFF1A\u8B5C\u4E0A\u7684\u4E09\u9023\u97F3\u5237\u6CD5\uFF0860\uFF09" }]
+      },
+      secs: [["\u524D\u594F", "Am C D \xD74"], ["\u4E3B\u6B4C", "Am C D Fmaj7 / Am C E / Am Em / Dm Am E Am Am"], ["\u526F\u6B4C", "Fmaj7 Em Am / Fmaj7 Dm Bm7 E / Am Dm E E"], ["\u9593\u594F 1", "Am Fmaj7 Em Fmaj7 / Em Fmaj7 Em Fmaj7"], ["\u7B2C\u4E8C\u6BB5\u4E3B\u6B4C", "Am C D Fmaj7 / Am C E / Am Em / Dm Am E Dm"], ["\u9593\u594F 2", "Am C D Fmaj7 E Am Am"], ["\u5C3E\u594F", "Am C D Am \xD76 / Am"], ["\u9806\u5E8F", "\u524D\u594F \u2192 \u4E3B\u6B4C \u2192 \u526F\u6B4C \u2192 \u9593\u594F 1 \u2192 \u7B2C\u4E8C\u6BB5\u4E3B\u6B4C \u2192 \u9593\u594F 2 \u2192 \u526F\u6B4C \u2192 \u9593\u594F 3\uFF08Am \u4E00\u5C0F\u7BC0\uFF09\u2192 \u526F\u6B4C \u2192 \u5C3E\u594F"]]
+    },
+    {
+      t: "\u4F60\u5FEB\u6A02\u6240\u4EE5\u6211\u5FEB\u6A02",
+      a: "\u738B\u83F2",
+      lv: 2,
+      key: "C \u8ABF",
+      tip: "Fm \u662F\u9019\u9996\u6B4C\u7684\u9748\u9B42\uFF0C\u7528\u7C21\u6613\u7248\uFF1A\u98DF\u6307\u58D3\u7B2C 1 \u683C\u7D30\u7684 3 \u689D\u5F26\u3002",
+      sw: [["Fm", "Fm \u7C21\u6613\u7248"]],
+      secs: [["\u5168\u66F2", "C Em Dm Fm \xD7\u4E00\u76F4\u91CD\u8907"]]
+    },
+    {
+      t: "\u590F\u591C\u665A\u98A8",
+      a: "\u4F0D\u4F70",
+      lv: 2,
+      key: "\u593E capo 3 \u5C31\u8DDF\u539F\u5531\u4E00\u6A23\uFF08E\u266D \u8ABF\uFF09",
+      tip: "\u5168\u662F\u52A0\u5473\u9053\u7684\u548C\u5F26\uFF0C\u807D\u8D77\u4F86\u5F88\u7235\u58EB\u3001\u5F88\u653E\u9B06\u3002",
+      sw: [["Cmaj9", "Cmaj7"], ["Fm", "Fm \u7C21\u6613\u7248"]],
+      secs: [["\u4E3B\u6B4C", "Dm7 G7 / Cmaj7 Am7 / Dm7 Fm / Cmaj7 Am7 Dm7"], ["\u526F\u6B4C", "G7 Cmaj7 Am7 / Dm7 G7 Cmaj7"], ["\u9593\u594F", "Dm7 G7 Cmaj7 Am7 \xD74"]]
+    },
+    {
+      t: "\u611B\u4E0A\u4E86\u4F60",
+      a: "\uFF08\u6B4C\u540D\u8ACB Amanda \u78BA\u8A8D\uFF09",
+      lv: 2,
+      key: "C \u8ABF",
+      tip: "Fmaj7 \u2192 Fm \u5F9E\u6EAB\u6696\u8F49\u6210\u63EA\u5FC3\uFF0C\u662F\u9019\u9996\u7684\u91CD\u9EDE\u3002",
+      sw: [["F", "Fmaj7"], ["Fm", "Fm \u7C21\u6613\u7248"]],
+      secs: [["\u4E3B\u6B4C", "C Fmaj7 / C Fmaj7 / Dm G Em Am / Fmaj7 G C C7"], ["\u526F\u6B4C", "Fmaj7 Fm Em Am / Dm Fmaj7 Fm C"]]
+    },
+    {
+      t: "\u6211\u9858\u610F",
+      a: "\u738B\u83F2",
+      lv: 3,
+      key: "C \u8ABF\uFF0C\u5973\u751F\u4E0D\u7528\u593E",
+      tip: "\u539F\u8B5C\u524D\u594F\u5F88\u96E3\uFF0C\u5148\u8DF3\u904E\uFF0C\u76F4\u63A5\u5F9E\u4E3B\u6B4C\u958B\u59CB\u3002",
+      sw: [["\u524D\u594F", "\u5148\u8DF3\u904E"], ["Esus4 E", "E"], ["Gsus4 G", "G"], ["G/B", "G"], ["Am7/G", "Am"], ["F/G", "G"], ["F", "Fmaj7"], ["Fm", "Fm \u7C21\u6613\u7248"]],
+      secs: [["\u4E3B\u6B4C", "C Am Fmaj7 G / C Am Fmaj7 E"], ["\u63A5\u526F\u6B4C", "Am Em Dm E / Am Em Fmaj7 Dm Fm G"], ["\u526F\u6B4C", "C Am Fmaj7 Em / Fmaj7 C G Am Fmaj7 G / C Am Fmaj7 Em / Fmaj7 C G Am Dm Fmaj7 G"]]
+    },
+    {
+      t: "\u4E0D\u8981\u544A\u5225",
+      a: "\u694A\u4E43\u6587",
+      lv: 3,
+      key: "C \u8ABF\uFF0C\u5973\u751F\u4E0D\u7528\u593E",
+      tip: "\u6709 Fm \u548C B\u266D \u5169\u500B\u96E3\u548C\u5F26\uFF0C\u90FD\u7528\u7C21\u6613\u7248\u3002",
+      sw: [["F", "Fmaj7"], ["Fm", "Fm \u7C21\u6613\u7248"], ["B\u266D", "B\u266D \u7C21\u6613\u7248"]],
+      secs: [["\u524D\u594F", "C C Fm Fm \xD72"], ["\u4E3B\u6B4C", "C C Em Em Fmaj7 Fmaj7 G G \xD72"], ["\u63A5\u526F\u6B4C", "C Em B\u266D Fmaj7 / Dm Fmaj7 G"], ["\u526F\u6B4C", "C C Fm Fm C / C Fm Fm / C Em Am Dm / Dm Fm Fm"]]
+    },
+    {
+      t: "\u50BB\u5B50",
+      a: "\u6797\u5BA5\u5609",
+      lv: 4,
+      key: "\u593E capo 4 \u8DDF\u539F\u5531\u4E00\u6A23\uFF08B \u8ABF\uFF09",
+      tip: "\u5148\u7DF4\u4E3B\u6B4C\u548C\u526F\u6B4C\u3002\u7B2C\u4E8C\u6BB5\u7684 B/E\u266D\u3001C\u266Fm7-5 \u5F88\u96E3\uFF0C\u4EE5\u5F8C\u518D\u5B78\u3002",
+      sw: [["Bm7", "Bm7 \u7C21\u6613\u7248"], ["Cm", "\u5148\u53EA\u64A5\u7B2C 5 \u5F26\u7B2C 3 \u683C"], ["\u7B2C\u4E8C\u6BB5", "\u5148\u8DF3\u904E"]],
+      secs: [["\u4E3B\u6B4C", "Cmaj7 G Cmaj7 G / Cmaj7 G Cmaj7 D"], ["\u526F\u6B4C", "G Bm7 Cmaj7 D / G Bm7 Cmaj7 Cm"], ["\u6700\u5F8C", "G Bm7 Am7 Cm"]]
+    },
+    {
+      t: "\u611B\u6211\u9084\u662F\u4ED6",
+      a: "\u9676\u5586",
+      lv: 4,
+      key: "\u593E capo 4 \u8DDF\u539F\u5531\u4E00\u6A23\uFF08B \u8ABF\uFF09",
+      tip: "\u548C\u5F26\u5F88\u591A\uFF0C\u5148\u53EA\u7DF4\u4E3B\u6B4C G \u2192 Bm7 \u2192 C \u2192 Cm\u3002",
+      sw: [["B7sus4 B7", "B7"], ["Em7", "Em"], ["G/D\u3001G/B", "G"], ["Dsus4 D", "D"], ["F7", "\u5148\u8DF3\u904E"], ["\u9593\u594F 2", "\u5148\u8DF3\u904E"]],
+      secs: [["\u4E3B\u6B4C", "G Bm7 C Cm \xD72"], ["\u63A5\u526F\u6B4C", "B7 Em G / C G Am7 / D"], ["\u526F\u6B4C", "G Bm7 C C / G Bm7 C Cm"]]
+    }
+  ];
+  const PKF = { T: "\u62C7\u6307", "4": "\u62C7\u6307", "3": "\u98DF\u6307", "2": "\u4E2D\u6307", "1": "\u7121\u540D\u6307", "": "" };
+  const LV = ["", "\u2605 \u5165\u9580", "\u2605\u2605 \u7C21\u55AE", "\u2605\u2605\u2605 \u4E2D\u7B49", "\u2605\u2605\u2605\u2605 \u6311\u6230"];
+  function chipsFor(str) {
+    return str.split(" ").filter(Boolean).map((tok) => LIB[tok] ? '<button type="button" class="chip" data-c="'.concat(tok, '">').concat(tok, "</button>") : '<span class="chip plain">'.concat(tok, "</span>")).join("");
+  }
+  function uniqChords(song) {
+    const set = [];
+    song.secs.forEach(([, s]) => s.split(/\s+/).forEach((t) => {
+      if (LIB[t] && !set.includes(t)) set.push(t);
+    }));
+    return set;
+  }
+  $("#songList").innerHTML = SONGS.map((s, i) => '<details class="song"'.concat(i === 0 ? " open" : "", '><summary>\n  <div class="st"><h3>').concat(s.t, '</h3><span class="who">').concat(s.a, '</span><span class="lvl">').concat(LV[s.lv], '</span></div>\n  <div class="chips">').concat(uniqChords(s).map((c) => '<button type="button" class="chip" data-c="'.concat(c, '">').concat(c, "</button>")).join(""), '</div></summary>\n  <div class="body"><div class="meta">').concat(s.key, "\u3002").concat(s.tip, '</div>\n  <div class="groupttl">\u9019\u9996\u6B4C\u7684\u548C\u5F26\uFF08\u9EDE\u4E86\u770B\u6309\u6CD5\uFF09</div><div class="songdiag" data-song="').concat(i, '"></div>\n  ').concat(s.sw.length ? '<div class="swaps"><div class="groupttl">\u539F\u8B5C\u7684\u96E3\u548C\u5F26\uFF0C\u5148\u9019\u6A23\u5F48</div>'.concat(s.sw.map(([a, b]) => "<div><s>".concat(a, "</s> \u2192 <b>").concat(b, "</b></div>")).join(""), "</div>") : "", "\n  ").concat(s.st ? '<div class="sstrum"><div class="groupttl">\u5237\u5F26\u65B9\u6CD5</div><div class="meta">'.concat(s.st.txt, "</div>").concat(s.st.ps.map((p, j) => '<div class="sstep"><div class="sn">'.concat(p.lbl, '</div><div class="strumgrid" style="grid-template-columns:repeat(').concat(STRUMS[p.i].p.length, ',minmax(0,1fr))">').concat(STRUMS[p.i].p.map((x, k) => '<div data-i="'.concat(k, '">').concat(SYM[x][0], '<b class="sw">').concat(SYM[x][1], "</b><small>").concat(bLbl(STRUMS[p.i], k), "</small></div>")).join(""), '</div><button type="button" class="btn sstrumbtn" data-song="').concat(i, '" data-p="').concat(j, '">\u8DDF\u8457\u548C\u5F26\u807D</button></div>')).join(""), "</div>") : "", "\n  ").concat(s.pk ? '<div class="sstrum"><div class="groupttl">\u64A5\u6CD5\uFF08\u5206\u6563\u548C\u5F26\uFF09</div><div class="meta">'.concat(s.pk.txt, '</div><div class="pklegend"><b>T</b>\uFF1D\u62C7\u6307\u5F48\u9019\u500B\u548C\u5F26\u6700\u7C97\u7684\u90A3\u689D\u5F26\u3000<b>\u6578\u5B57</b>\uFF1D\u7B2C\u5E7E\u5F26\u3002\u62C7\u6307\u7BA1 T \u548C\u7B2C 4 \u5F26\uFF0C\u98DF\u6307\u7BA1\u7B2C 3 \u5F26\uFF0C\u4E2D\u6307\u7BA1\u7B2C 2 \u5F26\uFF0C\u7121\u540D\u6307\u7BA1\u7B2C 1 \u5F26\u3002</div>').concat(s.pk.ps.map((p, j) => '<div class="sstep"><div class="sn">'.concat(p.lbl, '</div><div class="strumgrid pickgrid" style="grid-template-columns:repeat(').concat(Math.min(8, p.p.length), ',minmax(0,1fr))">').concat(p.p.map((x, k) => '<div data-i="'.concat(k, '">').concat(x === "" ? "\xB7" : x, '<b class="sw">').concat(PKF[x], "</b><small>").concat(k % 2 ? "\u548C" : k % 8 / 2 + 1, "</small></div>")).join(""), '</div><button type="button" class="btn pickbtn" data-song="').concat(i, '" data-p="').concat(j, '">\u8DDF\u8457\u548C\u5F26\u807D</button></div>')).join(""), "</div>") : "", "\n  ").concat(s.secs.map(([n, str]) => '<div class="sec"><span class="sn">'.concat(n, "</span>").concat(str.split(" / ").map((l) => '<div class="ln">'.concat(chipsFor(l), "</div>")).join(""), "</div>")).join(""), '\n  <div class="lyr"><span class="groupttl">\u6211\u7684\u8B5C\uFF08\u81EA\u5DF1\u52A0\u5716\u7247\uFF0C\u53EA\u5B58\u5728\u9019\u53F0\u88DD\u7F6E\uFF09</span>\n  <div class="pics" data-k="').concat(s.t, '"></div>\n  <label class="btn ghost picbtn" for="pic').concat(i, '">\uFF0B \u5F9E\u76F8\u7C3F\u52A0\u5165\u8B5C\u7684\u622A\u5716</label>\n  <input type="file" id="pic').concat(i, '" class="picin" data-k="').concat(s.t, '" accept="image/*" multiple hidden></div>\n  <div class="lyr"><label class="groupttl" for="lyr').concat(i, '">\u6211\u7684\u6B4C\u8A5E\uFF08\u81EA\u5DF1\u8CBC\u4E0A\uFF0C\u53EA\u5B58\u5728\u9019\u53F0\u88DD\u7F6E\uFF09</label>\n  <textarea id="lyr').concat(i, '" data-k="').concat(s.t, '" rows="6" placeholder="\u5F9E\u8B5C\u7684\u7DB2\u9801\u8907\u88FD\u6B4C\u8A5E\u548C\u548C\u5F26\uFF0C\u8CBC\u5728\u9019\u88E1\u3002"></textarea>\n  <span class="lyrsaved" aria-live="polite"></span></div>\n  </div></details>')).join("");
+  let songStrumT = [], songStrumBtn = null;
+  function stopSongStrum() {
+    songStrumT.forEach(clearTimeout);
+    songStrumT = [];
+    if (songStrumBtn) {
+      songStrumBtn.textContent = "\u8DDF\u8457\u548C\u5F26\u807D";
+      songStrumBtn.parentNode.querySelectorAll(".strumgrid div").forEach((d) => d.classList.remove("on"));
+    }
+    songStrumBtn = null;
+  }
+  $("#songList").addEventListener("click", (e) => {
+    const b = e.target.closest(".sstrumbtn");
+    if (!b) return;
+    e.preventDefault();
+    if (songStrumBtn === b) {
+      stopSongStrum();
+      return;
+    }
+    stopSongStrum();
+    stopStrum();
+    ac();
+    const s = SONGS[+b.dataset.song], p = s.st.ps[+b.dataset.p], pat = STRUMS[p.i].p, half = 60 / p.bpm / (STRUMS[p.i].d || 2), cells = b.parentNode.querySelectorAll(".strumgrid div");
+    songStrumBtn = b;
+    b.textContent = "\u505C\u6B62";
+    s.st.prog.forEach((el, bar) => {
+      const parts = el.split(" "), per = pat.length / parts.length;
+      pat.forEach((x, k) => {
+        const cn = parts[Math.min(parts.length - 1, Math.floor(k / per))], G = midisOf(LIB[cn] || LIB["C"]), n = bar * pat.length + k, t = n * half;
+        if (x === "D") G.forEach((m, q) => pluck(m, t + q * 0.012, 0.28));
+        else if (x === "U") G.slice(G.length > 4 ? 2 : 0).reverse().forEach((m, q) => pluck(m, t + q * 0.012, 0.2));
+        else if (x === "X") noiseHit(t);
+        else if (x === "M") {
+          G.forEach((m, q) => pluckShort(m, t + q * 0.01, 0.22));
+          noiseHit(t);
+        }
+        songStrumT.push(setTimeout(() => {
+          cells.forEach((d, z) => d.classList.toggle("on", z === k));
+          if (k % per === 0) b.textContent = "\u505C\u6B62\uFF08\u73FE\u5728 " + cn + "\uFF09";
+        }, t * 1e3));
+      });
+    });
+    songStrumT.push(setTimeout(stopSongStrum, (s.st.prog.length * pat.length * half + 0.3) * 1e3));
+  });
+  function pickMidi(c, x) {
+    const n = c.f.length, t = n === 4 ? TUN_U : TUN_G;
+    let k;
+    if (x === "T") k = c.f.findIndex((v) => v >= 0);
+    else {
+      const s = +x;
+      if (s > n) return null;
+      k = n - s;
+    }
+    if (k < 0 || c.f[k] < 0) return null;
+    return t[n - 1 - k] + c.f[k];
+  }
+  $("#songList").addEventListener("click", (e) => {
+    const b = e.target.closest(".pickbtn");
+    if (!b) return;
+    e.preventDefault();
+    if (songStrumBtn === b) {
+      stopSongStrum();
+      return;
+    }
+    stopSongStrum();
+    stopStrum();
+    ac();
+    const s = SONGS[+b.dataset.song], p = s.pk.ps[+b.dataset.p], pat = p.p, half = 60 / p.bpm / 2, cells = b.parentNode.querySelectorAll(".strumgrid div");
+    songStrumBtn = b;
+    b.textContent = "\u505C\u6B62";
+    p.prog.forEach((cn, rep) => {
+      const c = LIB[cn] || LIB["C"];
+      pat.forEach((x, k) => {
+        const t = (rep * pat.length + k) * half;
+        if (x !== "") {
+          const m = pickMidi(c, x);
+          if (m !== null) pluck(m, t, 0.42);
+        }
+        songStrumT.push(setTimeout(() => {
+          cells.forEach((d, z) => d.classList.toggle("on", z === k));
+          if (k === 0) b.textContent = "\u505C\u6B62\uFF08\u73FE\u5728 " + cn + "\uFF09";
+        }, t * 1e3));
+      });
+    });
+    songStrumT.push(setTimeout(stopSongStrum, (p.prog.length * pat.length * half + 0.6) * 1e3));
+  });
+  let idb = null;
+  function openDB() {
+    return new Promise((res) => {
+      try {
+        const r = indexedDB.open("amanda-guitar", 1);
+        r.onupgradeneeded = () => r.result.createObjectStore("pics");
+        r.onsuccess = () => res(r.result);
+        r.onerror = () => res(null);
+      } catch (e) {
+        res(null);
+      }
+    });
+  }
+  function dbGet(k) {
+    return new Promise((res) => {
+      if (!idb) return res([]);
+      try {
+        const q = idb.transaction("pics").objectStore("pics").get(k);
+        q.onsuccess = () => res(q.result || []);
+        q.onerror = () => res([]);
+      } catch (e) {
+        res([]);
+      }
+    });
+  }
+  function dbPut(k, v) {
+    return new Promise((res) => {
+      if (!idb) return res(false);
+      try {
+        const t = idb.transaction("pics", "readwrite");
+        t.objectStore("pics").put(v, k);
+        t.oncomplete = () => res(true);
+        t.onerror = () => res(false);
+      } catch (e) {
+        res(false);
+      }
+    });
+  }
+  async function renderPics(k) {
+    const box = document.querySelector('.pics[data-k="'.concat(k, '"]'));
+    const arr = await dbGet(k);
+    box.innerHTML = "";
+    arr.forEach((b, idx) => {
+      const u = URL.createObjectURL(b);
+      const f = document.createElement("figure");
+      f.innerHTML = '<img src="'.concat(u, '" alt="').concat(k, " \u7684\u8B5C ").concat(idx + 1, '"><button type="button" class="picdel">\u79FB\u9664</button>');
+      f.querySelector("img").onclick = () => f.classList.toggle("big");
+      let armed = false;
+      f.querySelector(".picdel").onclick = async (e) => {
+        const btn = e.target;
+        if (!armed) {
+          armed = true;
+          btn.textContent = "\u518D\u6309\u4E00\u6B21\u78BA\u5B9A\u79FB\u9664";
+          setTimeout(() => {
+            armed = false;
+            btn.textContent = "\u79FB\u9664";
+          }, 3e3);
+          return;
+        }
+        const cur = await dbGet(k);
+        cur.splice(idx, 1);
+        await dbPut(k, cur);
+        renderPics(k);
+      };
+      box.appendChild(f);
+    });
+  }
+  openDB().then((d) => {
+    idb = d;
+    if (!idb) {
+      $$(".picbtn").forEach((b) => {
+        b.textContent = "\u9019\u500B\u700F\u89BD\u5668\u7121\u6CD5\u5132\u5B58\u5716\u7247";
+        b.removeAttribute("for");
+      });
+      return;
+    }
+    SONGS.forEach((s) => renderPics(s.t));
+    $$(".picin").forEach((inp) => inp.onchange = async () => {
+      const k = inp.dataset.k;
+      const cur = await dbGet(k);
+      for (const f of inp.files) cur.push(f);
+      await dbPut(k, cur);
+      inp.value = "";
+      renderPics(k);
+    });
+  });
+  const LKEY = "amanda-guitar-lyrics-v1";
+  let LY = {};
+  try {
+    LY = JSON.parse(localStorage.getItem(LKEY) || "{}") || {};
+  } catch (e) {
+    LY = {};
+  }
+  $$("#songList textarea").forEach((ta) => {
+    ta.value = LY[ta.dataset.k] || "";
+    let tm;
+    ta.addEventListener("input", () => {
+      clearTimeout(tm);
+      tm = setTimeout(() => {
+        LY[ta.dataset.k] = ta.value;
+        let ok = true;
+        try {
+          localStorage.setItem(LKEY, JSON.stringify(LY));
+        } catch (e) {
+          ok = false;
+        }
+        ta.nextElementSibling.textContent = ok ? "\u5DF2\u5132\u5B58" : "\u9019\u500B\u700F\u89BD\u5668\u7121\u6CD5\u5132\u5B58";
+      }, 400);
+    });
+  });
+  const FN = ["", "\u98DF\u6307", "\u4E2D\u6307", "\u7121\u540D\u6307", "\u5C0F\u6307"];
+  function stepsOf(c) {
+    const n = c.f.length, R = n - 1, out = [], U = n === 4;
+    if (c.b) out.push("\u98DF\u6307\u5E73\u58D3\u7B2C ".concat(c.b.fr, " \u683C\uFF0C\u5F9E\u7B2C ").concat(c.b.z + 1, " \u5F26\u58D3\u5230\u7B2C ").concat(c.b.a + 1, " \u5F26"));
+    c.f.forEach((fr, k) => {
+      const sn = R - k + 1;
+      if (fr < 0) return;
+      if (fr === 0) return;
+      const onB = c.b && fr === c.b.fr && sn - 1 <= c.b.a && sn - 1 >= c.b.z;
+      if (onB) return;
+      out.push("".concat(FN[c.h[k]] || "\u624B\u6307", "\uFF08").concat(c.h[k], "\uFF09\u6309\u7B2C ").concat(sn, " \u5F26\u7B2C ").concat(fr, " \u683C"));
+    });
+    const mute = c.f.map((fr, k) => fr < 0 ? R - k + 1 : null).filter((x) => x);
+    if (mute.length) out.push("\u7B2C ".concat(mute.sort((a, b) => b - a).join("\u3001"), " \u5F26\u4E0D\u5F48"));
+    const open = c.f.map((fr, k) => fr === 0 ? R - k + 1 : null).filter((x) => x);
+    if (open.length === n) out.push("\u4E0D\u7528\u6309\uFF0C\u5168\u90E8\u7A7A\u5F26");
+    else if (open.length) out.push("\u7B2C ".concat(open.sort((a, b) => b - a).join("\u3001"), " \u5F26\u7A7A\u5F26\uFF0C\u4E5F\u8981\u5F48\u5230"));
+    return out;
+  }
+  let sheetChord = null;
+  function showSheet(name) {
+    const c = LIB[name];
+    if (!c) return;
+    sheetChord = name;
+    $("#sheetSvg").innerHTML = chordSVG(c, 140);
+    $("#sheetName").textContent = name + (INST === "u" ? "\uFF08\u70CF\u514B\u9E97\u9E97\uFF09" : "");
+    $("#sheetSteps").innerHTML = stepsOf(c).map((x) => "<li>".concat(x, "</li>")).join("");
+    $("#sheetTip").textContent = c.t || "";
+    $("#sheet").hidden = false;
+    document.body.classList.add("sheet-open");
+    $$("#songList .chip[data-c]").forEach((x) => x.classList.toggle("sel", x.dataset.c === name));
+  }
+  function hideSheet() {
+    $("#sheet").hidden = true;
+    document.body.classList.remove("sheet-open");
+    sheetChord = null;
+    $$("#songList .chip.sel").forEach((x) => x.classList.remove("sel"));
+  }
+  $("#sheetClose").onclick = hideSheet;
+  $("#sheetPlay").onclick = () => {
+    if (sheetChord) playChord(sheetChord);
+  };
+  function renderSongDiagrams() {
+    $$("#songList .songdiag").forEach((box) => {
+      const s = SONGS[+box.dataset.song];
+      box.innerHTML = uniqChords(s).map((n) => LIB[n] ? '<button type="button" data-c="'.concat(n, '">').concat(n).concat(chordSVG(LIB[n], 64), "</button>") : "").join("");
+    });
+  }
+  $("#songList").addEventListener("click", (e) => {
+    const c = e.target.closest(".chip[data-c], .songdiag button[data-c]");
+    if (c) {
+      e.preventDefault();
+      playChord(c.dataset.c);
+      showSheet(c.dataset.c);
+    }
+  });
+  function fill(sel, arr) {
+    sel.innerHTML = arr.map(([v, t]) => '<option value="'.concat(v, '">').concat(t, "</option>")).join("");
+  }
+  fill($("#root"), NN_LONG.map((n, i) => [i, n]));
+  fill($("#scaleType"), Object.entries(SCALES).map(([k, v]) => [k, v.n]));
+  fill($("#chordType"), Object.entries(CHORDS).map(([k, v]) => [k, v.n]));
+  function degClass(iv) {
+    return iv === 0 ? "d-root" : iv === 3 || iv === 4 ? "d-3" : iv === 7 ? "d-5" : "d-o";
+  }
+  function allowedStrings() {
+    if (INST === "u") return [0, 1, 2, 3];
+    return { all: [0, 1, 2, 3, 4, 5], "6": [5], "5": [4], "65": [4, 5] }[S.qStr];
+  }
+  function quizTotal() {
+    let n = 0;
+    for (const s of allowedStrings()) for (let f = 0; f <= FRETS; f++) if ((TUN[s] + f) % 12 === S.target) n++;
+    return n;
+  }
+  const FB_OPEN = () => INST === "u" ? U_OPEN : OPEN;
+  S.selS = null;
+  S.selF = null;
+  S.fbChord = null;
+  S.task = null;
+  S.taskOk = 0;
+  S.tapKey = null;
+  S.tapOk = null;
+  function strName(s) {
+    const sn = s + 1, n = TUN.length;
+    if (INST === "u") return "\u7B2C ".concat(sn, " \u5F26\uFF08").concat(["A", "E", "C", "G"][s], "\uFF09");
+    return "\u7B2C ".concat(sn, " \u5F26").concat(sn === n ? "\uFF08\u6700\u7C97\uFF09" : sn === 1 ? "\uFF08\u6700\u7D30\uFF09" : "");
+  }
+  function noteName(m) {
+    const pc = m % 12;
+    return NN[pc] + (SOLF[pc] ? "\uFF08".concat(SOLF[pc], "\uFF09") : "");
+  }
+  function usedBy(s, f) {
+    const n = TUN.length, k = n - 1 - s, out = [];
+    FB_OPEN().forEach((c) => {
+      if (c.f[k] === f && f > 0 && out.length < 3) out.push("".concat(c.n, " \u548C\u5F26\u7684").concat(["", "\u98DF\u6307", "\u4E2D\u6307", "\u7121\u540D\u6307", "\u5C0F\u6307"][c.h[k]]));
+    });
+    return out;
+  }
+  function tapText(s, f) {
+    const m = TUN[s] + f;
+    const pos = f === 0 ? "\u7A7A\u5F26" : "\u7B2C ".concat(f, " \u683C");
+    const how = f === 0 ? "\u5DE6\u624B\u4E0D\u7528\u6309\uFF0C\u53F3\u624B\u76F4\u63A5\u64A5\u9019\u689D\u5F26\u3002" : "\u5DE6\u624B\u624B\u6307\u6309\u5728\u7B2C ".concat(f, " \u683C\u7684\u683C\u5B50\u88E1\u3001\u9760\u8FD1\u4E0B\u9762\u90A3\u689D\u91D1\u5C6C\u689D\uFF0C\u7136\u5F8C\u53F3\u624B\u64A5\u9019\u689D\u5F26\u3002");
+    const used = usedBy(s, f);
+    return "<b>\u59B3\u9EDE\u7684\u662F\uFF1A".concat(strName(s), "\u30FB").concat(pos, "</b><br>").concat(how, "<br>\u9019\u500B\u97F3\u53EB <b>").concat(noteName(m), "</b>\u3002") + (used.length ? "<br>\u7528\u5728\uFF1A".concat(used.join("\u3001"), "\u3002") : "");
+  }
+  const STEPTXT = {
+    strings: () => INST === "u" ? "<b>\u7B2C 1 \u6B65\uFF1A\u8A8D\u8B58\u5F26\u3002</b>\u70CF\u514B\u9E97\u9E97\u6709 4 \u689D\u5F26\u3002\u628A\u5B83\u7ACB\u8D77\u4F86\u3001\u7434\u982D\u671D\u4E0A\u3001\u9762\u5C0D\u81EA\u5DF1\u770B\uFF1A\u6700\u5DE6\u908A\u662F<b>\u7B2C 4 \u5F26\uFF08G\uFF09</b>\uFF0C\u6700\u53F3\u908A\u662F<b>\u7B2C 1 \u5F26\uFF08A\uFF09</b>\u3002\u9EDE\u5716\u4E0A\u4EFB\u4F55\u4E00\u689D\u5F26\uFF0C\u90A3\u689D\u5F26\u6703\u4EAE\u8D77\u4F86\uFF0C\u4E5F\u6703\u767C\u51FA\u5B83\u7684\u8072\u97F3\u3002" : "<b>\u7B2C 1 \u6B65\uFF1A\u8A8D\u8B58\u5F26\u3002</b>\u5409\u4ED6\u6709 6 \u689D\u5F26\u3002\u628A\u5409\u4ED6\u7ACB\u8D77\u4F86\u3001\u7434\u982D\u671D\u4E0A\u3001\u9762\u5C0D\u81EA\u5DF1\u770B\uFF08\u5C31\u50CF\u9019\u5F35\u5716\uFF09\uFF1A\u6700\u5DE6\u908A\u6700\u7C97\u7684\u662F<b>\u7B2C 6 \u5F26</b>\uFF0C\u6700\u53F3\u908A\u6700\u7D30\u7684\u662F<b>\u7B2C 1 \u5F26</b>\u3002\u62B1\u8457\u5409\u4ED6\u5F48\u7684\u6642\u5019\uFF0C\u7B2C 6 \u5F26\u5728\u6700\u4E0A\u9762\u3001\u96E2\u81C9\u6700\u8FD1\u3002\u9EDE\u5716\u4E0A\u4EFB\u4F55\u4E00\u689D\u5F26\uFF0C\u90A3\u689D\u5F26\u6703\u4EAE\u8D77\u4F86\uFF0C\u4E5F\u6703\u767C\u51FA\u5B83\u7684\u8072\u97F3\u3002",
+    frets: () => "<b>\u7B2C 2 \u6B65\uFF1A\u8A8D\u8B58\u683C\u3002</b>\u7434\u9838\u4E0A\u7684\u91D1\u5C6C\u689D\u628A\u5F26\u5206\u6210\u4E00\u683C\u4E00\u683C\u3002\u6700\u4E0A\u9762\u90A3\u689D\u7C97\u7684\u767D\u7DDA\u9760\u8FD1\u7434\u982D\uFF0C\u5B83\u4E0B\u9762\u7B2C\u4E00\u500B\u683C\u5B50\u5C31\u662F<b>\u7B2C 1 \u683C</b>\uFF0C\u518D\u5F80\u4E0B\u662F\u7B2C 2 \u683C\u3001\u7B2C 3 \u683C\u2026\u2026\u3002\u6309\u5F26\u6642\uFF0C\u624B\u6307\u653E\u5728<b>\u683C\u5B50\u88E1\u9762\u3001\u9760\u8FD1\u4E0B\u9762\u90A3\u689D\u91D1\u5C6C\u689D</b>\uFF0C\u4E0D\u662F\u58D3\u5728\u91D1\u5C6C\u689D\u4E0A\u3002\u9EDE\u4EFB\u4F55\u4E00\u683C\uFF0C\u90A3\u4E00\u683C\u6703\u4EAE\u8D77\u4F86\u3002",
+    find: () => "<b>\u7B2C 3 \u6B65\uFF1A\u627E\u4F4D\u7F6E\u3002</b>\u6307\u677F\u4E0A\u6BCF\u500B\u4F4D\u7F6E\u90FD\u7528\u300C<b>\u7B2C\u5E7E\u5F26\uFF0B\u7B2C\u5E7E\u683C</b>\u300D\u4F86\u8AAA\uFF0C\u5C31\u50CF\u5730\u5740\u4E00\u6A23\u3002\u5148\u627E\u5F26\uFF08\u76F4\u7684\u7DDA\uFF09\uFF0C\u518D\u5F80\u4E0B\u6578\u683C\uFF08\u6A6B\u7684\u683C\u5B50\uFF09\u3002\u7167\u984C\u76EE\u9EDE\u51FA\u4F4D\u7F6E\uFF0C\u4E5F\u53EF\u4EE5\u62FF\u771F\u7684\u5409\u4ED6\u6309\u540C\u4E00\u500B\u5730\u65B9\u3002",
+    chordmap: () => "<b>\u7B2C 4 \u6B65\uFF1A\u548C\u5F26\u5728\u54EA\u88E1\u3002</b>\u548C\u5F26\u5C31\u662F\u5DE6\u624B\u540C\u6642\u6309\u597D\u5E7E\u500B\u4F4D\u7F6E\u3002\u5713\u9EDE\u88E1\u7684\u6578\u5B57\u662F\u7528\u54EA\u6839\u624B\u6307\uFF081 \u98DF\u6307\u30012 \u4E2D\u6307\u30013 \u7121\u540D\u6307\u30014 \u5C0F\u6307\uFF09\u3002<b>\u548C\u5F26\u5716\u5176\u5BE6\u5C31\u662F\u9019\u5F35\u5716\u6700\u4E0A\u9762\u5E7E\u683C\u7684\u653E\u5927\u7248</b>\uFF0C\u65B9\u5411\u5B8C\u5168\u4E00\u6A23\u3002",
+    notes: () => "<b>\u7B2C 5 \u6B65\uFF1A\u97F3\u7684\u540D\u5B57\u3002</b>\u6BCF\u4E00\u683C\u90FD\u6709\u81EA\u5DF1\u7684\u97F3\u3002C D E F G A B \u5C31\u662F Do Re Mi Fa Sol La Si\u3002\u5F80\u4E0B\u4E00\u683C\uFF0C\u97F3\u5C31\u9AD8\u4E00\u9EDE\u9EDE\u3002\u5148\u4E0D\u7528\u5168\u90E8\u8A18\u4F4F\uFF0C" + (INST === "u" ? "\u9EDE\u9EDE\u770B\u3001\u807D\u807D\u770B\u5C31\u597D\u3002" : "\u5148\u770B\u7B2C 6 \u5F26\u548C\u7B2C 5 \u5F26\u5C31\u597D\uFF0C\u56E0\u70BA\u5B83\u5011\u6700\u5E38\u7576\u548C\u5F26\u7684\u6839\u97F3\u3002"),
+    quiz: () => "<b>\u7B2C 6 \u6B65\uFF1A\u627E\u97F3\u904A\u6232\u3002</b>\u4E0A\u9762\u6703\u51FA\u4E00\u500B\u97F3\u540D\uFF0C\u628A\u5B83\u5728\u6307\u677F\u4E0A\u6240\u6709\u7684\u4F4D\u7F6E\u90FD\u9EDE\u51FA\u4F86\u3002\u7B54\u932F\u6703\u8B8A\u7D05\uFF0C\u6C92\u95DC\u4FC2\u3002" + (INST === "u" ? "" : "\u5148\u5F9E\u300C\u53EA\u6709\u7B2C 6 \u5F26\u300D\u958B\u59CB\u3002"),
+    doremi: () => INST === "u" ? "\u9032\u968E\uFF1A\u70CF\u514B\u9E97\u9E97\u524D 3 \u683C\u7684 Do Re Mi\u3002\u5F9E\u7B2C 3 \u5F26\u7A7A\u5F26\u7684 Do \u958B\u59CB\uFF0C\u5F80\u7D30\u5F26\u4E00\u500B\u4E00\u500B\u5F48\u5230\u9AD8\u7684 Do\u3002" : "\u9032\u968E\uFF1A\u5409\u4ED6\u524D 3 \u683C\u7684 Do Re Mi\u3002\u5F9E\u7B2C 5 \u5F26\u7B2C 3 \u683C\u7684 Do \u958B\u59CB\uFF0C\u5F80\u7D30\u5F26\u4E00\u500B\u4E00\u500B\u5F48\u5230\u9AD8\u7684 Do\u3002",
+    scale: () => "\u9032\u968E\uFF1A\u9078\u6839\u97F3\u548C\u97F3\u968E\u7A2E\u985E\uFF0C\u770B\u5B83\u5728\u6574\u652F\u6307\u677F\u7684\u4F4D\u7F6E\u3002",
+    chord: () => "\u9032\u968E\uFF1A\u770B\u4E00\u500B\u548C\u5F26\u7684\u97F3\u6563\u5E03\u5728\u6307\u677F\u7684\u54EA\u4E9B\u5730\u65B9\u3002"
+  };
+  function newTask() {
+    const n = TUN.length;
+    let t;
+    do {
+      t = { s: Math.floor(Math.random() * n), f: Math.floor(Math.random() * 5) };
+    } while (S.task && t.s === S.task.s && t.f === S.task.f);
+    S.task = t;
+    S.tapKey = null;
+  }
+  function renderFB() {
+    const host = $("#fb"), W = Math.min(Math.max(300, host.clientWidth || 340), 460), n = TUN.length, R = n - 1, M = R / 2;
+    const VF = ["notes", "quiz", "scale", "chord", "doremi"].includes(S.mode) ? 12 : 5;
+    const sw = Math.min(n === 4 ? 62 : 48, (W - 100) / (R + 0.4)), x0 = (W - sw * R) / 2 + 22, y0 = 104, fh = VF === 5 ? 60 : 44, H = y0 + VF * fh + 36;
+    const pos = (s, f) => ({ x: x0 + (R - s) * sw, y: f === 0 ? y0 - 26 : y0 + (f - 0.5) * fh });
+    const L = (x1, y1, x2, y2, c, w) => '<line x1="'.concat(x1, '" y1="').concat(y1, '" x2="').concat(x2, '" y2="').concat(y2, '" class="').concat(c, '"').concat(w ? ' stroke-width="'.concat(w, '"') : "", "/>");
+    const P = [], cx = x0 + M * sw;
+    P.push('<text class="fb-dir" x="'.concat(cx, '" y="16" text-anchor="middle">\u2191 \u7434\u982D\uFF08\u8ABF\u97F3\u65CB\u9215\u90A3\u4E00\u7AEF\uFF09</text>'));
+    for (let s = 0; s < n; s++) {
+      const x = x0 + (R - s) * sw, sn = s + 1;
+      P.push('<text class="fb-strlbl" x="'.concat(x, '" y="42" text-anchor="middle">').concat(sn, "\u5F26</text>"));
+      const sub = INST === "u" ? ["A", "E", "C", "G"][s] : sn === n ? "\u6700\u7C97" : sn === 1 ? "\u6700\u7D30" : "";
+      if (sub) P.push('<text class="fnum" x="'.concat(x, '" y="56" text-anchor="middle">').concat(sub, "</text>"));
+    }
+    P.push('<rect class="board" x="'.concat(x0 - sw / 2, '" y="').concat(y0, '" width="').concat(sw * n, '" height="').concat(VF * fh, '" rx="3"/>'));
+    if (S.mode === "frets" && S.selF) P.push('<rect class="fb-hl" x="'.concat(x0 - sw / 2, '" y="').concat(y0 + (S.selF - 1) * fh, '" width="').concat(sw * n, '" height="').concat(fh, '"/>'));
+    [3, 5, 7, 9].filter((f) => f <= VF).forEach((f) => P.push('<circle class="inl" cx="'.concat(cx, '" cy="').concat(y0 + (f - 0.5) * fh, '" r="6"/>')));
+    if (VF >= 12) P.push('<circle class="inl" cx="'.concat(x0 + (M - 1) * sw, '" cy="').concat(y0 + 11.5 * fh, '" r="6"/><circle class="inl" cx="').concat(x0 + (M + 1) * sw, '" cy="').concat(y0 + 11.5 * fh, '" r="6"/>'));
+    for (let f = 1; f <= VF; f++) {
+      P.push(L(x0 - sw / 2, y0 + f * fh, x0 + (R + 0.5) * sw, y0 + f * fh, "fw"));
+      P.push('<text class="fnum'.concat(S.mode === "frets" ? " big" : "", '" x="').concat(x0 - sw / 2 - 8, '" y="').concat(y0 + (f - 0.5) * fh + 4, '" text-anchor="end">\u7B2C').concat(f, "\u683C</text>"));
+    }
+    P.push('<text class="fnum" x="'.concat(x0 - sw / 2 - 8, '" y="').concat(y0 - 22, '" text-anchor="end">\u7A7A\u5F26</text>'));
+    P.push(L(x0 - sw / 2, y0, x0 + (R + 0.5) * sw, y0, "nutl"));
+    P.push('<text class="fb-dir" x="'.concat(cx, '" y="').concat(H - 8, '" text-anchor="middle">\u2193 \u5F80\u97F3\u5B54\u3001\u7434\u8EAB\u7684\u65B9\u5411</text>'));
+    if (S.mode === "strings" && S.selS != null) {
+      const x = x0 + (R - S.selS) * sw;
+      P.push('<line class="fb-hlstr" x1="'.concat(x, '" y1="').concat(y0 - 40, '" x2="').concat(x, '" y2="').concat(y0 + VF * fh, '"/>'));
+    }
+    for (let s = 0; s < n; s++) {
+      const x = x0 + (R - s) * sw;
+      P.push(L(x, y0 - 40, x, y0 + VF * fh, "str", (n === 4 ? 1.4 : 1 + s * 0.45).toFixed(2)));
+    }
+    const marks = [], hits = [];
+    const mk = (p, cls, lab) => marks.push('<g class="mk '.concat(cls, '"><circle cx="').concat(p.x, '" cy="').concat(p.y, '" r="').concat(lab.length > 2 ? 16 : lab.length > 1 ? 14 : 13, '"/><text x="').concat(p.x, '" y="').concat(p.y, '">').concat(lab, "</text></g>"));
+    const set = S.mode === "scale" ? SCALES[S.scale].iv : S.mode === "chord" ? CHORDS[S.chord].iv : null;
+    const chordObj = S.mode === "chordmap" ? LIB[S.fbChord] : null;
+    if (chordObj && chordObj.b) {
+      const b = chordObj.b, y = y0 + (b.fr - 0.5) * fh;
+      P.push('<rect class="cd-barre" x="'.concat(x0 + (R - b.a) * sw - 12, '" y="').concat(y - 12, '" width="').concat((b.a - b.z) * sw + 24, '" height="24" rx="12"/>'));
+    }
+    for (let s = 0; s < n; s++) for (let f = 0; f <= VF; f++) {
+      const p = pos(s, f), m = TUN[s] + f, pc = m % 12, key = s + "-" + f;
+      hits.push('<circle class="hit" data-s="'.concat(s, '" data-f="').concat(f, '" cx="').concat(p.x, '" cy="').concat(p.y, '" r="18"/>'));
+      if (S.mode === "strings") {
+        if (f === 0) mk(p, S.selS === s ? "d-root" : "n-nat", String(s + 1));
+      } else if (S.mode === "frets") {
+        if (f > 0 && s === Math.floor(M) && n === 6 && false) mk(p, "n-acc", String(f));
+      } else if (S.mode === "find") {
+        if (S.tapKey === key) mk(p, S.tapOk ? "q-ok" : "q-bad", S.tapOk ? "\u2713" : "\u2717");
+      } else if (chordObj) {
+        const k = R - s, fr = chordObj.f[k];
+        if (f === 0 && fr < 0) marks.push('<text class="fb-x" x="'.concat(p.x, '" y="').concat(p.y + 5, '" text-anchor="middle">\xD7</text>'));
+        else if (f === 0 && fr === 0) marks.push('<circle class="fb-open" cx="'.concat(p.x, '" cy="').concat(p.y, '" r="9"/>'));
+        else if (f > 0 && fr === f) {
+          const onB = chordObj.b && f === chordObj.b.fr && s <= chordObj.b.a && s >= chordObj.b.z, root = chordObj.r.includes(s);
+          if (!onB || root) mk(p, root ? "d-root" : "cmk", String(chordObj.h[k] || ""));
+        }
+      } else if (S.mode === "notes") {
+        const nat = !NN[pc].includes("\u266F");
+        if (nat || S.sharps) mk(p, nat ? "n-nat" : "n-acc", NN[pc]);
+      } else if (S.mode === "doremi") {
+        if (f <= 3 && SOLF[pc]) mk(p, pc === 0 ? "d-root" : "n-nat", SOLF[pc]);
+      } else if (set) {
+        const iv = (pc - S.root + 12) % 12;
+        if (set.includes(iv)) mk(p, degClass(iv), S.mode === "chord" && iv === 0 ? "R" : DEG[iv]);
+      } else if (S.mode === "quiz") {
+        if (S.found.has(key)) mk(p, "q-ok", NN[pc]);
+        else if (S.bad === key) mk(p, "q-bad", NN[pc]);
+      }
+    }
+    host.innerHTML = '<svg width="'.concat(W, '" height="').concat(H, '" viewBox="0 0 ').concat(W, " ").concat(H, '" role="img" aria-label="').concat(INST === "u" ? "\u70CF\u514B\u9E97\u9E97" : "\u5409\u4ED6", '\u6307\u677F\uFF0C\u9EDE\u4EFB\u4E00\u500B\u4F4D\u7F6E\u53EF\u807D\u97F3">').concat(P.join("")).concat(marks.join("")).concat(hits.join(""), "</svg>");
+  }
+  function renderLegend() {
+    const lg = $("#legend"), nt = $("#fbNote");
+    nt.hidden = true;
+    const dot = (v, t) => '<span><i class="dot" style="background:var('.concat(v, ')"></i>').concat(t, "</span>");
+    $("#stepText").innerHTML = STEPTXT[S.mode]();
+    if (S.mode === "chordmap") {
+      lg.innerHTML = dot("--root", "\u6839\u97F3") + dot("--ink", "\u8981\u6309\u7684\u4F4D\u7F6E\uFF08\u6578\u5B57\uFF1D\u624B\u6307\uFF09") + "<span>\xD7 \u4E0D\u5F48</span><span>\u25CB \u7A7A\u5F26\uFF0C\u8981\u5F48</span>";
+      const c = LIB[S.fbChord];
+      if (c) {
+        nt.hidden = false;
+        nt.innerHTML = "<b>".concat(c.n, ' \u600E\u9EBC\u6309\uFF1A</b><ul style="margin:4px 0 0;padding-left:1.1em">').concat(stepsOf(c).map((x) => "<li>".concat(x, "</li>")).join(""), "</ul>");
+      }
+    } else if (S.mode === "notes") lg.innerHTML = dot("--note-nat", "Do Re Mi \u9019\u4E9B\u97F3") + (S.sharps ? dot("--note-acc", "\u5347\u964D\u97F3\uFF08\u92FC\u7434\u7684\u9ED1\u9375\uFF09") : "");
+    else if (S.mode === "doremi") lg.innerHTML = dot("--root", "Do") + dot("--note-nat", "Re Mi Fa Sol La Si");
+    else if (S.mode === "scale") lg.innerHTML = dot("--root", "1 \u6839\u97F3") + dot("--third", "3") + dot("--fifth", "5") + dot("--other", "\u5176\u4ED6");
+    else if (S.mode === "chord") lg.innerHTML = dot("--root", "R \u6839\u97F3") + dot("--third", "3") + dot("--fifth", "5") + dot("--other", "7");
+    else if (S.mode === "quiz") lg.innerHTML = dot("--ok", "\u627E\u5230\u4E86") + dot("--bad", "\u4E0D\u662F\u9019\u500B\u97F3");
+    else lg.innerHTML = "";
+  }
+  function syncCtrls() {
+    $$("#modes button,#modes2 button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.mode === S.mode));
+    $$("[data-show]").forEach((el) => el.hidden = !el.dataset.show.split(" ").includes(S.mode));
+    const names = FB_OPEN().map((c) => c.n);
+    if (!names.includes(S.fbChord)) S.fbChord = names[0];
+    if ($("#fbChord").dataset.inst !== INST) {
+      fill($("#fbChord"), names.map((x) => [x, x]));
+      $("#fbChord").dataset.inst = INST;
+    }
+    $("#fbChord").value = S.fbChord;
+    $("#root").value = S.root;
+    $("#scaleType").value = S.scale;
+    $("#chordType").value = S.chord;
+    $("#sharps").checked = S.sharps;
+    $("#quizStr").value = S.qStr;
+    if (S.mode === "find") {
+      if (!S.task) newTask();
+      $("#taskText").textContent = "".concat(S.task.s + 1, " \u5F26\u30FB").concat(S.task.f ? "\u7B2C " + S.task.f + " \u683C" : "\u7A7A\u5F26");
+      $("#taskScore").textContent = "\u7B54\u5C0D ".concat(S.taskOk, " \u984C");
+    }
+    if (S.mode === "quiz") {
+      $("#qTarget").textContent = NN[S.target];
+      $("#qScore").textContent = "\u627E\u5230 ".concat(S.found.size, " / ").concat(quizTotal());
+      $("#qStreak").textContent = "\u9023\u7E8C\u5B8C\u6210 ".concat(S.streak, " \u984C");
+    }
+  }
+  function draw() {
+    syncCtrls();
+    renderFB();
+    renderLegend();
+  }
+  function newQuiz() {
+    const nats = [0, 2, 4, 5, 7, 9, 11].filter((x) => x !== S.target);
+    S.target = nats[Math.floor(Math.random() * nats.length)];
+    S.found = /* @__PURE__ */ new Set();
+    S.bad = null;
+  }
+  function setMode(m) {
+    S.mode = m;
+    S.selS = null;
+    S.selF = null;
+    S.tapKey = null;
+    if (m === "quiz") newQuiz();
+    if (m === "find") newTask();
+    $("#tapInfo").innerHTML = "\u9EDE\u5716\u4E0A\u4EFB\u4F55\u4E00\u500B\u4F4D\u7F6E\u8A66\u8A66\u770B\u3002";
+    draw();
+  }
+  ["#modes", "#modes2"].forEach((id) => $(id).addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (b) setMode(b.dataset.mode);
+  }));
+  $("#root").onchange = (e) => {
+    S.root = +e.target.value;
+    draw();
+  };
+  $("#scaleType").onchange = (e) => {
+    S.scale = e.target.value;
+    draw();
+  };
+  $("#chordType").onchange = (e) => {
+    S.chord = e.target.value;
+    draw();
+  };
+  $("#sharps").onchange = (e) => {
+    S.sharps = e.target.checked;
+    draw();
+  };
+  $("#quizStr").onchange = (e) => {
+    S.qStr = e.target.value;
+    S.found = /* @__PURE__ */ new Set();
+    draw();
+  };
+  $("#qNext").onclick = () => {
+    newQuiz();
+    draw();
+  };
+  $("#taskNext").onclick = () => {
+    newTask();
+    $("#tapInfo").innerHTML = "\u9EDE\u5716\u4E0A\u4EFB\u4F55\u4E00\u500B\u4F4D\u7F6E\u8A66\u8A66\u770B\u3002";
+    draw();
+  };
+  $("#fbChord").onchange = (e) => {
+    S.fbChord = e.target.value;
+    draw();
+  };
+  $("#fbStrum").onclick = () => playChord(S.fbChord);
+  $("#fb").addEventListener("click", (e) => {
+    const h = e.target.closest(".hit");
+    if (!h) return;
+    const s = +h.dataset.s, f = +h.dataset.f, m = TUN[s] + f, key = s + "-" + f;
+    pluck(m);
+    let info = tapText(s, f);
+    if (S.mode === "strings") {
+      S.selS = s;
+      info = "<b>\u9019\u662F".concat(strName(s), "</b>\u3002") + (f === 0 ? "" : "\uFF08\u59B3\u9EDE\u5728\u7B2C ".concat(f, " \u683C\uFF0C\u4E0D\u904E\u9019\u4E00\u6B65\u53EA\u8981\u770B\u662F\u54EA\u4E00\u689D\u5F26\u3002\uFF09")) + "<br>\u7A7A\u5F26\u7684\u97F3\u662F <b>".concat(noteName(TUN[s]), "</b>\u3002\u62FF\u771F\u7684").concat(INST === "u" ? "\u70CF\u514B\u9E97\u9E97" : "\u5409\u4ED6", "\uFF0C\u64A5\u540C\u4E00\u689D\u5F26\u6BD4\u6BD4\u770B\u3002");
+    } else if (S.mode === "frets") {
+      S.selF = f || null;
+      info = f === 0 ? "<b>\u9019\u662F\u7A7A\u5F26</b>\uFF0C\u5728\u7B2C 1 \u683C\u7684\u4E0A\u9762\uFF0C\u5DE6\u624B\u4E0D\u7528\u6309\u3002" : "<b>\u9019\u662F\u7B2C ".concat(f, " \u683C</b>\uFF1A\u5F9E\u7434\u982D\u90A3\u689D\u7C97\u767D\u7DDA\u5F80\u4E0B\u6578\u7B2C ").concat(f, " \u500B\u683C\u5B50\u3002\u6309\u7684\u6642\u5019\u624B\u6307\u653E\u5728\u9019\u500B\u683C\u5B50\u88E1\u3001\u9760\u8FD1\u4E0B\u9762\u90A3\u689D\u91D1\u5C6C\u689D\u3002");
+    } else if (S.mode === "find") {
+      const t = S.task, ok = t.s === s && t.f === f;
+      S.tapKey = key;
+      S.tapOk = ok;
+      if (ok) {
+        S.taskOk++;
+        info = '<b style="color:var(--ok)">\u7B54\u5C0D\u4E86\uFF01</b><br>' + tapText(s, f);
+        setTimeout(() => {
+          if (S.mode === "find") {
+            newTask();
+            draw();
+          }
+        }, 1600);
+      } else info = '<b style="color:var(--bad)">\u9084\u4E0D\u662F\u5594\u3002</b>\u59B3\u9EDE\u7684\u662F'.concat(strName(s), "\u30FB").concat(f ? "\u7B2C " + f + " \u683C" : "\u7A7A\u5F26", "\u3002<br>\u984C\u76EE\u662F\u7B2C ").concat(t.s + 1, " \u5F26\uFF1A\u5F9E\u5DE6\u908A\u6578\u904E\u4F86\u7B2C ").concat(TUN.length - t.s, " \u689D").concat(t.f ? "\uFF0C\u518D\u5F9E\u7434\u982D\u5F80\u4E0B\u6578\u7B2C ".concat(t.f, " \u683C") : "\uFF0C\u6700\u4E0A\u9762\u7684\u7A7A\u5F26\u4F4D\u7F6E", "\u3002");
+    } else if (S.mode === "quiz" && allowedStrings().includes(s)) {
+      if (m % 12 === S.target) {
+        S.found.add(key);
+        S.bad = null;
+        if (S.found.size === quizTotal()) {
+          S.streak++;
+          draw();
+          $("#tapInfo").innerHTML = info;
+          setTimeout(() => {
+            newQuiz();
+            draw();
+          }, 900);
+          return;
+        }
+      } else {
+        S.bad = key;
+        S.streak = 0;
+        setTimeout(() => {
+          if (S.bad === key) {
+            S.bad = null;
+            renderFB();
+          }
+        }, 700);
+      }
+    }
+    $("#tapInfo").innerHTML = info;
+    syncCtrls();
+    renderFB();
+  });
+  let rt;
+  window.addEventListener("resize", () => {
+    clearTimeout(rt);
+    rt = setTimeout(renderFB, 120);
+  });
+  let e1 = null, e1s = { ok: 0, n: 0 };
+  function triad(r, min) {
+    return [r, r + (min ? 3 : 4), r + 7, r + 12];
+  }
+  $("#e1Play").onclick = () => {
+    if (!e1 || e1.done) {
+      e1 = { r: 45 + Math.floor(Math.random() * 10), min: Math.random() < 0.5, done: false };
+      $("#e1Msg").textContent = "";
+      $("#e1Msg").className = "fb-msg";
+    }
+    strum(triad(e1.r, e1.min), 0.06);
+    $("#e1Play").textContent = "\u518D\u807D\u4E00\u6B21";
+    $("#e1Maj").disabled = $("#e1Min").disabled = false;
+  };
+  function e1Ans(min) {
+    if (!e1 || e1.done) return;
+    e1.done = true;
+    e1s.n++;
+    const ok = min === e1.min;
+    if (ok) e1s.ok++;
+    const m = $("#e1Msg");
+    m.className = "fb-msg " + (ok ? "ok" : "bad");
+    m.textContent = (ok ? "\u7B54\u5C0D\uFF01" : "\u518D\u807D\u807D\u770B\u3002") + "\u9019\u662F ".concat(NN[e1.r % 12]).concat(e1.min ? "m\uFF08\u6182\u50B7\uFF09" : "\uFF08\u660E\u4EAE\uFF09");
+    $("#e1Score").textContent = "\u7B54\u5C0D ".concat(e1s.ok, "\uFF0F").concat(e1s.n);
+    $("#e1Play").textContent = "\u4E0B\u4E00\u984C";
+    $("#e1Maj").disabled = $("#e1Min").disabled = true;
+  }
+  $("#e1Maj").onclick = () => e1Ans(false);
+  $("#e1Min").onclick = () => e1Ans(true);
+  let e2 = null;
+  const E2SET = ["Em", "Am", "C", "G", "D", "A", "E", "Dm"];
+  $("#e2Play").onclick = () => {
+    e2 = LIB[E2SET[Math.floor(Math.random() * E2SET.length)]];
+    strum(midisOf(e2));
+    $("#e2Ans").disabled = false;
+    $("#e2Msg").textContent = "\u54FC\u51FA\u6700\u4F4E\u3001\u6700\u7A69\u7684\u90A3\u500B\u97F3\u2026\u2026";
+    $("#e2Msg").className = "fb-msg";
+  };
+  $("#e2Ans").onclick = () => {
+    if (!e2) return;
+    const rootPc = NN.indexOf(e2.n.replace("m", ""));
+    const rm = midisOf(e2).filter((x) => x % 12 === rootPc).sort((a, b) => a - b)[0];
+    pluck(rm, 0, 0.5);
+    pluck(rm, 0.7, 0.5);
+    $("#e2Msg").className = "fb-msg ok";
+    $("#e2Msg").textContent = "\u6839\u97F3\u662F ".concat(NN[rootPc], "\uFF0C\u548C\u5F26\u662F ").concat(e2.n);
+  };
+  const PLAN = [
+    { w: "\u7B2C 1 \u9031", s: "\u62FF\u8D77\u5409\u4ED6\uFF0C\u5B78\u6703 2 \u500B\u548C\u5F26", days: [
+      { t: "\u5148\u8A8D\u8B58\u540D\u8A5E", i: ["\u8B80\u300C\u5165\u9580\u300D\u9801\u7684\u624B\u6307\u7DE8\u865F\u548C\u548C\u5F26\u5716\u600E\u9EBC\u770B", "\u7528\u62C7\u6307\u5F9E\u7B2C 6 \u5F26\u5230\u7B2C 1 \u5F26\uFF0C\u4E00\u689D\u4E00\u689D\u5F48\u7A7A\u5F26", "\u8AAA\u51FA\u6BCF\u689D\u5F26\u662F\u7B2C\u5E7E\u5F26"], g: { tab: "start" } },
+      { t: "\u8ABF\u97F3", i: ["\u624B\u6A5F\u4E0B\u8F09\u5409\u4ED6\u8ABF\u97F3 App", "\u7167\u300C\u8ABF\u97F3\u300D\u9801\u7684\u6B65\u9A5F\uFF0C6 \u689D\u5F26\u8ABF\u6210 E A D G B E", "\u9EDE\u7434\u982D\u7684\u65CB\u9215\uFF0C\u807D\u6BCF\u689D\u5F26\u8A72\u6709\u7684\u8072\u97F3"], g: { tab: "tune" } },
+      { t: "\u7B2C\u4E00\u500B\u548C\u5F26\uFF1AEm", i: ["\u53EA\u7528 2 \u6839\u624B\u6307\uFF1A\u4E2D\u6307\uFF082\uFF09\u3001\u7121\u540D\u6307\uFF083\uFF09", "\u4E00\u689D\u4E00\u689D\u64A5\uFF0C\u6BCF\u689D\u90FD\u6E05\u695A\u5C31\u6210\u529F", "\u518D\u5F9E\u7B2C 6 \u5F26\u5F80\u4E0B\u5237\u4E00\u6B21"], g: { tab: "chord" } },
+      { t: "\u7DF4\u5237\u5F26", i: ["\u53EA\u6309 Em", "\u5634\u5DF4\u6578 1\u30012\u30013\u30014\uFF0C\u6BCF\u6578\u4E00\u4E0B\u5F80\u4E0B\u5237\u4E00\u6B21", "\u505A 5 \u5206\u9418\uFF0C\u624B\u8155\u653E\u9B06"], g: { tab: "chord" } },
+      { t: "\u7B2C\u4E8C\u500B\u548C\u5F26\uFF1AAm", i: ["3 \u6839\u624B\u6307\uFF1A\u98DF\u6307\uFF081\uFF09\u3001\u4E2D\u6307\uFF082\uFF09\u3001\u7121\u540D\u6307\uFF083\uFF09", "\u7B2C 6 \u5F26\u4E0D\u8981\u5F48", "Em \u63DB\u5230 Am\uFF0C\u6162\u6162\u63DB 10 \u6B21"], g: { tab: "chord" } },
+      { t: "\u70CF\u514B\u9E97\u9E97\u4F86\u5E6B\u5FD9", i: ["\u770B\u300C\u548C\u5F26\u300D\u9801\u6700\u4E0B\u9762\u7684\u5C0D\u7167\u8868", "\u59B3\u6703\u7684\u70CF\u514B\u9E97\u9E97 C \u6309\u6CD5\uFF0C\u6309\u5728\u5409\u4ED6\u6700\u7D30\u7684 4 \u689D\u5F26\uFF1DG", "\u53EA\u5237\u7D30\u7684 4 \u689D\u5F26\u4E5F\u53EF\u4EE5"], g: { tab: "chord" } },
+      { t: "\u7B2C 1 \u9031\u8907\u7FD2", i: ["\u5148\u8ABF\u97F3", "Em \u5237 4 \u4E0B\u3001Am \u5237 4 \u4E0B\uFF0C\u4F86\u56DE", "\u624B\u6307\u75DB\u662F\u6B63\u5E38\u7684\uFF0C\u4F11\u606F\u4E00\u4E0B\u518D\u7DF4"], g: { tab: "tune" } }
+    ] },
+    { w: "\u7B2C 2 \u9031", s: "\u5B78\u6703\u7B2C\u4E00\u9996\u6B4C", days: [
+      { t: "C \u548C\u5F26", i: ["\u624B\u6307 3\u30012\u30011 \u659C\u659C\u6392\u4E0B\u4F86", "\u7B2C 6 \u5F26\u4E0D\u5F48", "\u4E00\u689D\u4E00\u689D\u64A5\uFF0C\u6AA2\u67E5\u6709\u6C92\u6709\u60B6\u6389"], g: { tab: "chord" } },
+      { t: "G \u548C\u5F26", i: ["\u624B\u6307 2\u30011\u30013", "6 \u689D\u5F26\u90FD\u8981\u97FF", "C \u63DB\u5230 G\uFF0C\u6162\u6162\u63DB 10 \u6B21"], g: { tab: "chord" } },
+      { t: "D \u548C\u5F26", i: ["\u624B\u6307 1\u30013\u30012 \u6392\u6210\u5C0F\u4E09\u89D2\u5F62", "\u53EA\u5237\u6700\u7D30\u7684 4 \u689D\u5F26", "G \u63DB\u5230 D\uFF0C\u6162\u6162\u63DB 10 \u6B21"], g: { tab: "chord" } },
+      { t: "A \u548C\u5F26", i: ["\u624B\u6307 1\u30012\u30013 \u6392\u5728\u7B2C 2 \u683C", "\u7B2C 6 \u5F26\u4E0D\u5F48", "Em \u63DB\u5230 A\uFF0C\u6162\u6162\u63DB 10 \u6B21"], g: { tab: "chord" } },
+      { t: "\u63DB\u548C\u5F26\u5C0F\u904A\u6232", i: ["\u5230\u300C\u6280\u5DE7\u300D\u9801\u770B C \u2192 Am \u54EA\u6839\u624B\u6307\u4E0D\u7528\u52D5", "\u505A\u300C\u4E00\u5206\u9418\u63DB\u548C\u5F26\u6311\u6230\u300D\uFF0C\u8A18\u4E0B\u6B21\u6578", "\u518D\u63DB G \u2192 C \u8A66\u4E00\u6B21"], g: { tab: "tech" } },
+      { t: "\u300A\u96E8\u5929\u7684\u5C3E\u5DF4\u300B\u524D\u534A", i: ["\u5230\u300C\u6211\u7684\u6B4C\u672C\u300D\u6253\u958B\u7B2C\u4E00\u9996", "\u6BCF\u500B\u548C\u5F26\u5237 4 \u4E0B", "\u5148\u7DF4\u524D\u594F\u548C\u4E3B\u6B4C"], g: { tab: "songs" } },
+      { t: "\u300A\u96E8\u5929\u7684\u5C3E\u5DF4\u300B\u81EA\u5F48\u81EA\u5531", i: ["\u6574\u9996\u5F48\u4E00\u6B21\uFF0C\u63DB\u4E0D\u904E\u4F86\u5C31\u53EA\u5237\u7B2C\u4E00\u4E0B", "\u5148\u6C42\u4E0D\u505C\uFF0C\u4E0D\u6C42\u5B8C\u7F8E", "\u9304\u4E0B\u4F86\u7559\u8457\uFF0C\u7B2C 30 \u5929\u6BD4\u8F03"], g: { tab: "songs" } }
+    ] },
+    { w: "\u7B2C 3 \u9031", s: "\u53F3\u624B\u548C\u6307\u677F", days: [
+      { t: "\u53F3\u624B\u6307\u6CD5", i: ["\u8B80\u300C\u5165\u9580\u300D\u9801\u7684\u53F3\u624B T\u30011\u30012\u30013", "\u6309 C \u548C\u5F26\uFF0C\u5F48 T 1 2 1 3 1 2 1", "\u5F88\u6162\u5C31\u597D\uFF0C\u6309\u300C\u807D\u807D\u770B\u300D\u5C0D\u7167"], g: { tab: "start" } },
+      { t: "\u5237\u6CD5", i: ["\u8B80\u300C\u5165\u9580\u300D\u9801\u7684\u5237\u6CD5\u7B26\u865F", "\u5230\u300C\u6280\u5DE7\u300D\u9801\u8DDF\u8457\u64AD\u653E\u5668\u7DF4\u7B2C 1\uFF5E3 \u7A2E\u5237\u6CD5", "\u53EA\u7528 G \u548C\u5F26\u7DF4\uFF0C\u901F\u5EA6\u9078\u300C\u5F88\u6162\u300D"], g: { tab: "tech" } },
+      { t: "\u8A8D\u8B58\u6307\u677F", i: ["\u300C\u6307\u677F\u300D\u9801\u505A\u7B2C 1\u30012 \u6B65\uFF1A\u8A8D\u8B58\u5F26\u3001\u8A8D\u8B58\u683C", "\u9EDE\u6BCF\u689D\u5F26\uFF0C\u518D\u64A5\u771F\u7684\u5409\u4ED6\u6BD4\u5C0D", "\u80CC\u7A7A\u5F26\uFF1AE A D G B E"], g: { tab: "fret", mode: "strings" } },
+      { t: "\u7B2C 6 \u5F26\u7684\u97F3", i: ["\u300C\u6307\u677F\u300D\u9801\u505A\u7B2C 3 \u6B65\u300C\u627E\u4F4D\u7F6E\u300D\uFF0C\u518D\u770B\u7B2C 5 \u6B65\u300C\u97F3\u7684\u540D\u5B57\u300D", "\u770B\u7B2C 6 \u5F26\uFF1AE\uFF08\u7A7A\u5F26\uFF09\u3001F\uFF08\u7B2C 1 \u683C\uFF09\u3001G\uFF08\u7B2C 3 \u683C\uFF09\u3001A\uFF08\u7B2C 5 \u683C\uFF09", "\u518D\u73A9\u300C\u627E\u97F3\u904A\u6232\u300D\uFF0C\u7BC4\u570D\u53EA\u6709\u7B2C 6 \u5F26"], g: { tab: "fret", mode: "quiz", qStr: "6" } },
+      { t: "Do Re Mi", i: ["\u300C\u6307\u677F\u300D\u9801\u6253\u958B\u300C\u9032\u968E\u5DE5\u5177\u300D\u9078\u300CDo Re Mi \u4F4D\u7F6E\u300D", "\u7167\u8457\u5F9E\u4F4E\u7684 Do \u5F48\u5230\u9AD8\u7684 Do", "\u5531\u51FA\u4F86\u8DDF\u8457\u5F48"], g: { tab: "fret", mode: "doremi" } },
+      { t: "\u52A0\u5473\u9053\u7684\u548C\u5F26", i: ["\u5B78 Cmaj7\uFF08C \u62FF\u6389\u98DF\u6307\uFF09\u548C Dm7", "\u5B83\u5011\u6BD4 C \u9084\u597D\u6309", "\u4F86\u56DE\u5F48\uFF0C\u807D\u90A3\u7A2E\u6EAB\u67D4\u7684\u611F\u89BA"], g: { tab: "chord" } },
+      { t: "\u7B2C\u4E8C\u9996\u6B4C", i: ["\u5728\u6B4C\u672C\u9078\u300A\u64C1\u62B1\u300B\u6216\u300A\u61C9\u8A72\u300B", "\u90FD\u53EA\u6709 4 \u500B\u548C\u5F26\u5FAA\u74B0", "Fmaj7 \u4E00\u8D77\u5B78\u8D77\u4F86"], g: { tab: "songs" } }
+    ] },
+    { w: "\u7B2C 4 \u9031", s: "\u8033\u6735\u3001\u7C21\u6613\u96E3\u548C\u5F26\u3001\u81EA\u5DF1\u7684\u6B4C", days: [
+      { t: "\u660E\u4EAE\u9084\u662F\u6182\u50B7", i: ["\u300C\u8033\u6735\u300D\u9801\u505A 10 \u984C", "\u660E\u4EAE\uFF1D\u53EA\u6709\u5927\u5BEB\uFF08C\u3001G\uFF09\uFF0C\u6182\u50B7\uFF1D\u6709 m\uFF08Am\u3001Em\uFF09", "\u76F8\u4FE1\u7B2C\u4E00\u500B\u611F\u89BA"], g: { tab: "ear" } },
+      { t: "\u54FC\u51FA\u6839\u97F3", i: ["\u300C\u8033\u6735\u300D\u9801\u300C\u54FC\u51FA\u6839\u97F3\u300D\u505A 5 \u984C", "\u5148\u54FC\uFF0C\u518D\u6309\u5C0D\u7B54\u6848", "\u5C0D\u4E0D\u6E96\u6C92\u95DC\u4FC2\uFF0C\u6BCF\u5929\u7DF4\u4E00\u9EDE"], g: { tab: "ear" } },
+      { t: "E \u548C Dm", i: ["\u4E00\u5929\u5B78\u4E00\u500B\u4E5F\u53EF\u4EE5", "E \u5C31\u662F Em \u591A\u52A0\u98DF\u6307", "Dm \u662F D \u7684\u6182\u50B7\u7248"], g: { tab: "chord" } },
+      { t: "G7 \u548C Am7", i: ["G7\uFF1A\u98DF\u6307\u79FB\u5230\u7B2C 1 \u5F26\u7B2C 1 \u683C", "Am7\uFF1AAm \u62FF\u6389\u7121\u540D\u6307", "\u6E96\u5099\u300A\u7D04\u5B9A\u300B\u548C\u300A\u590F\u591C\u665A\u98A8\u300B"], g: { tab: "chord" } },
+      { t: "\u5C0F\u6A6B\u6309", i: ["\u300C\u6280\u5DE7\u300D\u9801\u5C01\u9589\u548C\u5F26\u7684\u968E\u6BB5 1\u30012\uFF1AFmaj7 \u548C\u5C0F F", "\u505A\u4E00\u6B21\u6309\u58D3\u529B\u9053\u7DF4\u7FD2", "\u7DF4\u300A\u4F60\u5FEB\u6A02\u6240\u4EE5\u6211\u5FEB\u6A02\u300B\uFF1AC Em Dm Fm\uFF08Fm \u7528\u7C21\u6613\u7248\uFF09"], g: { tab: "tech" } },
+      { t: "\u6311\u4E00\u9996\u2605\u2605\u7684\u6B4C", i: ["\u5728\u6B4C\u672C\u9078\u4E00\u9996\u559C\u6B61\u7684", "\u5148\u53EA\u7DF4\u4E3B\u6B4C", "\u96E3\u7684\u548C\u5F26\u7167\u300C\u5148\u9019\u6A23\u5F48\u300D\u63DB"], g: { tab: "songs" } },
+      { t: "\u7DF4\u90A3\u9996\u6B4C\uFF08\u4E8C\uFF09", i: ["\u52A0\u4E0A\u526F\u6B4C", "\u908A\u5F48\u908A\u54FC", "\u9700\u8981\u7684\u8A71\u7167\u5EFA\u8B70\u593E capo"], g: { tab: "songs" } },
+      { t: "\u9304\u4E0B\u4F86", i: ["\u5B8C\u6574\u81EA\u5F48\u81EA\u5531\u4E00\u6B21", "\u9304\u97F3\u6216\u9304\u5F71", "\u807D\u56DE\u653E\uFF0C\u627E\u4E00\u500B\u60F3\u6539\u9032\u7684\u5730\u65B9"], g: null },
+      { t: "\u56DE\u9867\u8207\u4E0B\u4E00\u6B65", i: ["\u548C\u7B2C 14 \u5929\u7684\u9304\u97F3\u6BD4\u4E00\u6BD4", "\u9078\u4E0B\u500B\u6708\u7684\u76EE\u6A19\uFF1A\u5C01\u9589\u548C\u5F26 F\u3001\u6252\u6B4C\uFF0C\u6216\u66F4\u591A\u6B4C", "\u544A\u8A34 Claude\uFF0C\u518D\u505A\u4E0B\u4E00\u4EFD\u8A08\u756B"], g: { tab: "plan" } }
+    ] }
+  ];
+  const KEY = "amanda-guitar-plan-v3";
+  let done = {};
+  try {
+    done = JSON.parse(localStorage.getItem(KEY) || "{}") || {};
+  } catch (e) {
+    done = {};
+  }
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(done));
+    } catch (e) {
+    }
+  }
+  function renderPlan() {
+    let d = 0;
+    const host = $("#plan");
+    host.innerHTML = "";
+    PLAN.forEach((wk) => {
+      const w = document.createElement("div");
+      w.className = "week";
+      w.innerHTML = "<h3>".concat(wk.w, "<small>").concat(wk.s, "</small></h3>");
+      wk.days.forEach((day) => {
+        d++;
+        const n = d, id = "day" + n;
+        const el = document.createElement("div");
+        el.className = "day" + (done[n] ? " done" : "");
+        el.innerHTML = '<input type="checkbox" id="'.concat(id, '" ').concat(done[n] ? "checked" : "", '><label for="').concat(id, '" class="dt"><span class="dn">DAY ').concat(String(n).padStart(2, "0"), "</span>").concat(day.t, "</label><ul>").concat(day.i.map((x) => "<li>".concat(x, "</li>")).join(""), "</ul>").concat(day.g ? '<button class="btn ghost go" type="button">\u53BB\u7DF4\u7FD2</button>' : "");
+        el.querySelector("input").onchange = (e) => {
+          done[n] = e.target.checked;
+          if (!done[n]) delete done[n];
+          save();
+          el.classList.toggle("done", !!done[n]);
+          count();
+        };
+        const g = el.querySelector(".go");
+        if (g) g.onclick = () => go(day.g);
+        w.appendChild(el);
+      });
+      host.appendChild(w);
+    });
+    count();
+  }
+  function count() {
+    const n = Object.keys(done).length;
+    $("#planCount").textContent = "".concat(n, " / 30");
+    $("#planBar").style.width = n / 30 * 100 + "%";
+  }
+  const TABS = ["start", "tune", "chord", "tech", "songs", "fret", "ear", "plan"];
+  function showTab(t) {
+    if (t !== "songs" && typeof hideSheet === "function") hideSheet();
+    $$(".tab").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === t));
+    TABS.forEach((x) => $("#p-" + x).hidden = x !== t);
+    if (t === "fret") renderFB();
+    window.scrollTo(0, 0);
+  }
+  function go(g) {
+    if (g.qStr) S.qStr = g.qStr;
+    showTab(g.tab);
+    if (g.mode) setMode(g.mode);
+  }
+  $$(".tab").forEach((b) => b.onclick = () => showTab(b.dataset.tab));
+  document.addEventListener("click", (e) => {
+    const g = e.target.closest("[data-go]");
+    if (g) showTab(g.dataset.go);
+  });
+  function setInst(v) {
+    INST = v;
+    try {
+      localStorage.setItem("amanda-inst", v);
+    } catch (e) {
+    }
+    TUN = v === "u" ? TUN_U : TUN_G;
+    LIB = v === "u" ? LIB_U : LIB_G;
+    document.body.classList.toggle("inst-u", v === "u");
+    $$("#instSeg button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.inst === v));
+    S.found = /* @__PURE__ */ new Set();
+    S.bad = null;
+    renderChordPage();
+    renderTune();
+    renderSongDiagrams();
+    fillPairs();
+    if (sheetChord && LIB[sheetChord]) showSheet(sheetChord);
+    else hideSheet();
+    draw();
+  }
+  $("#instSeg").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (b && b.dataset.inst !== INST) setInst(b.dataset.inst);
+  });
+  renderPlan();
+  setInst(INST);
+})();
+</script>
+
+</body></html>
